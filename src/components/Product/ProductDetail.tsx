@@ -1,5 +1,6 @@
 import { useParams, Link } from 'react-router-dom';
-
+import { addToCart } from '../../store/slice/CartSlice';
+import { showToast } from '../../store/slice/ToastSlice';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import {
     selectIsFavorite,
@@ -44,6 +45,10 @@ function ProductDetail() {
             item.id !== product.id
     );
 
+    const handleAddToCart = () => {
+        dispatch(addToCart(product));
+        dispatch(showToast(`Đã thêm "${product.name}" vào giỏ hàng`));
+    };
     return (
         <div>
             <Breadcrumbs
@@ -170,6 +175,15 @@ function ProductDetail() {
                             </div>
 
                             <div className="d-flex flex-wrap gap-2">
+                                <button
+                                    type="button"
+                                    className="btn btn-primary"
+                                    onClick={handleAddToCart}
+                                    disabled={!product.inStock}
+                                >
+                                    <i className="bi bi-cart-plus me-2"></i>
+                                    Thêm vào giỏ hàng
+                                </button>
                                 <button
                                     type="button"
                                     className={`btn ${
