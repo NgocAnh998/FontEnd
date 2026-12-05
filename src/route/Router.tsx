@@ -10,6 +10,7 @@ import Login from "../components/Auth/Login";
 import Register from "../components/Auth/Register";
 import LayoutAdmin from "./admin/LayoutAdmin.tsx";
 import DashboardAdmin from "../pages/admin/DashBoard.tsx";
+import Cart from "../components/Cart/Cart";
 
 
 
@@ -55,6 +56,10 @@ export const router = createBrowserRouter([
             {
                 path: "wishlist",
                 element: <Wishlist />
+            },
+            {
+                path: "cart",
+                element: <Cart />
             },
             {
                 path: "profile",

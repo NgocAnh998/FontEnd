@@ -1,6 +1,6 @@
 import { Link, NavLink } from 'react-router-dom';
 import { useAppSelector } from '../../store/hooks';
-import { selectWishlistCount } from '../../store/selectors';
+import { selectCartCount, selectWishlistCount } from '../../store/selectors';
 
 const accountLinks = [
     { to: '/profile', label: 'Hồ sơ cá nhân', icon: 'bi-person' },
@@ -10,7 +10,10 @@ const accountLinks = [
     { to: '/profile/addresses', label: 'Địa chỉ', icon: 'bi-geo-alt' }
 ];
 
+
 function Header() {
+    const cartCount = useAppSelector(selectCartCount);
+
     const wishlistCount = useAppSelector(selectWishlistCount);
 
     const linkClass = ({ isActive }: { isActive: boolean }) =>
@@ -47,6 +50,16 @@ function Header() {
                         <li className="nav-item">
                             <NavLink className={linkClass} to="/products">
                                 Sản phẩm
+                            </NavLink>
+                        </li>
+
+                        <li className="nav-item">
+                            <NavLink className={linkClass} to="/cart">
+                                <i className="bi bi-cart3 me-1"></i>
+                                Giỏ hàng
+                                <span className="badge rounded-pill text-bg-primary ms-2">
+                                    {cartCount}
+                                </span>
                             </NavLink>
                         </li>
 
