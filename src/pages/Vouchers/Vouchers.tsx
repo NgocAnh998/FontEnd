@@ -3,7 +3,7 @@ import ProfileMenu from "../../components/Profile/ProfileMenu.tsx";
 
 const initialVouchers = [
     { id: 1, code: "HANDMADE10", title: "Giảm 10%", description: "Giảm 10% cho đơn hàng handmade", discount: "10%", minOrder: 100000, maxDiscount: 50000, expiry: "30/12/2026", status: "available", type: "percent" },
-    { id: 2, code: "WELCOME50", title: "Giảm 50.000đ", description: "Ưu đãi dành cho khách hàng mới", discount: "50.000đ", minOrder: 200000, maxDiscount: 50000, expiry: "15/12/2026", status: "available", type: "money" },
+    { id: 2, code: "WELCOME50", title: "Giảm 50.000đ", description: "Ưu đãi dành cho khách hàng mới", discount: "50.000đ", minOrder: 200000, maxDiscount: 50000, expiry: "6/12/2026", status: "available", type: "money" },
     { id: 3, code: "FREESHIP", title: "Miễn phí vận chuyển", description: "Miễn phí vận chuyển cho đơn hàng", discount: "Free ship", minOrder: 150000, maxDiscount: 30000, expiry: "25/12/2026", status: "available", type: "shipping" },
     { id: 4, code: "CRAFT20", title: "Giảm 20%", description: "Giảm giá sản phẩm handmade", discount: "20%", minOrder: 300000, maxDiscount: 100000, expiry: "10/12/2026", status: "used", type: "percent" },
     { id: 5, code: "OLDDEAL", title: "Giảm 30.000đ", description: "Voucher khuyến mãi đã hết hạn", discount: "30.000đ", minOrder: 100000, maxDiscount: 30000, expiry: "01/11/2026", status: "expired", type: "money" }
@@ -29,6 +29,10 @@ function getDaysLeft(expiry: string, today: number) {
     }
 
     return getDayNumber(date) - today;
+}
+
+function isExpiringSoon(status: string, daysLeft: number | null) {
+    return status === "available" && daysLeft !== null && daysLeft >= 0 && daysLeft <= 7;
 }
 
 function Vouchers() {
@@ -136,6 +140,11 @@ function Vouchers() {
                                 <span>Đơn tối thiểu: {formatPrice(voucher.minOrder)}</span>
                                 <span>Giảm tối đa: {voucher.maxDiscount > 0 ? formatPrice(voucher.maxDiscount) : "Không giới hạn"}</span>
                                 <span>Hạn sử dụng: {voucher.expiry}</span>
+                                {isExpiringSoon(voucher.status, voucher.daysLeft) && (
+                                    <span className="badge bg-warning text-dark">
+        {voucher.daysLeft === 0 ? "Hết hạn hôm nay" : `Còn ${voucher.daysLeft} ngày`}
+    </span>
+                                )}
                             </div>
                             <div className="voucher-status">
                                 {voucher.status === "available" && <span className="badge bg-success">Có thể sử dụng</span>}
