@@ -124,9 +124,15 @@ function Orders() {
     const [orders, setOrders] = useState(initialOrders);
     const [activeFilter, setActiveFilter] = useState("all");
     const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
+    const [keyword, setKeyword] = useState("");
+    const searchText = keyword.trim().toLowerCase();
+
     const filteredOrders = orders.filter((order) => {
-        if (activeFilter === "all") return true;
-        return order.status === activeFilter;
+        const matchStatus = activeFilter === "all" || order.status === activeFilter;
+        const matchCode = order.id.toLowerCase().includes(searchText);
+        const matchItem = order.items.some((item) => item.name.toLowerCase().includes(searchText));
+
+        return matchStatus && (matchCode || matchItem);
     });
 
     const handleCancelOrder = (orderId: string) => {
@@ -172,6 +178,11 @@ function Orders() {
                                 {filter.label}
                             </button>
                         ))}
+                    </div>
+                    <div className="mb-3">
+                        <label htmlFor="order-search" className="form-label fw-semibold">Tìm trong đơn hàng</label>
+                        <input id="order-search" type="search" className="form-control" placeholder="Nhập mã đơn hoặc tên sản phẩm" value={keyword} onChange={(event) => setKeyword(event.target.value)} />
+                        <small className="text-muted" role="status">Tìm thấy {filteredOrders.length} đơn hàng</small>
                     </div>
 
                     {/* Danh sách đơn hàng */}
