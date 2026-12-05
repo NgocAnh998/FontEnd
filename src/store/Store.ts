@@ -15,6 +15,12 @@ import ProductListSlice from "./slice/ProductListSlice";
 import WishlistSlice from "./slice/WishlistSlice";
 import CartSlice from "./slice/CartSlice";
 
+const storage = {
+    getItem: async (key: string) => localStorage.getItem(key),
+    setItem: async (key: string, value: string) => localStorage.setItem(key, value),
+    removeItem: async (key: string) => localStorage.removeItem(key)
+};
+
 const rootReducer = combineReducers({
     products: ProductListSlice,
     wishlist: WishlistSlice,

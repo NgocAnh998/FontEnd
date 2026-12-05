@@ -3,7 +3,24 @@ import { useState } from "react";
 import "./Orders.css";
 import ProfileMenu from "../../components/Profile/ProfileMenu.tsx";
 
-const initialOrders = [
+type OrderStatus = "pending" | "processing" | "shipping" | "completed" | "cancelled";
+
+type OrderItem = {
+    name: string;
+    image: string;
+    price: number;
+    quantity: number;
+};
+
+type Order = {
+    id: string;
+    date: string;
+    status: OrderStatus;
+    total: number;
+    items: OrderItem[];
+};
+
+const initialOrders: Order[] = [
     {
         id: "HD202611001",
         date: "25/11/2026",
@@ -100,21 +117,39 @@ const filters = [
     { label: "Đã hủy", value: "cancelled" },
 ];
 
-function formatPrice(price) {
-    return price.toLocaleString("vi-VN") + " ₫";
+function formatPrice(price: number) {    return price.toLocaleString("vi-VN") + " ₫";
 }
 
 function Orders() {
     const [orders, setOrders] = useState(initialOrders);
     const [activeFilter, setActiveFilter] = useState("all");
-    const [selectedOrder, setSelectedOrder] = useState(null);
+    const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
+    const [keyword, setKeyword] = useState("");
+    const searchText = keyword.trim().toLowerCase();
+    const [sortBy, setSortBy] = useState("default");
+
 
     const filteredOrders = orders.filter((order) => {
-        if (activeFilter === "all") return true;
-        return order.status === activeFilter;
+        const matchStatus = activeFilter === "all" || order.status === activeFilter;
+        const matchCode = order.id.toLowerCase().includes(searchText);
+        const matchItem = order.items.some((item) => item.name.toLowerCase().includes(searchText));
+
+        return matchStatus && (matchCode || matchItem);
     });
 
-    const handleCancelOrder = (orderId) => {
+    if (sortBy === "total-asc") {
+        filteredOrders.sort((a, b) => a.total - b.total);
+    } else if (sortBy === "total-desc") {
+        filteredOrders.sort((a, b) => b.total - a.total);
+    }
+
+    const resetOrderFilters = () => {
+        setKeyword("");
+        setActiveFilter("all");
+        setSortBy("default");
+    };
+
+    const handleCancelOrder = (orderId: string) => {
         const confirmCancel = window.confirm( "Bạn có chắc chắn muốn hủy đơn hàng này?" );
 
         if (!confirmCancel) return;
@@ -157,6 +192,21 @@ function Orders() {
                                 {filter.label}
                             </button>
                         ))}
+                    </div>
+                    <div className="mb-3">
+                        <label htmlFor="order-search" className="form-label fw-semibold">Tìm trong đơn hàng</label>
+                        <input id="order-search" type="search" className="form-control" placeholder="Nhập mã đơn hoặc tên sản phẩm" value={keyword} onChange={(event) => setKeyword(event.target.value)} />
+                        <small className="text-muted" role="status">Tìm thấy {filteredOrders.length} đơn hàng</small>
+                    </div>
+
+                    <div className="d-flex flex-wrap align-items-center gap-2 mb-3">
+                        <label htmlFor="order-sort" className="fw-semibold">Sắp xếp</label>
+                        <select id="order-sort" className="form-select w-auto" value={sortBy} onChange={(event) => setSortBy(event.target.value)}>
+                            <option value="default">Thứ tự ban đầu</option>
+                            <option value="total-asc">Tổng tiền tăng dần</option>
+                            <option value="total-desc">Tổng tiền giảm dần</option>
+                        </select>
+                        <button type="button" className="btn btn-outline-secondary" onClick={resetOrderFilters} disabled={!keyword && activeFilter === "all" && sortBy === "default"}>Đặt lại bộ lọc</button>
                     </div>
 
                     {/* Danh sách đơn hàng */}

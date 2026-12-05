@@ -1,4 +1,7 @@
 import React from 'react';
+import ViewReviewModal from './ViewReviewModal';
+import ApproveReviewModal from './ApproveReviewModal';
+import HideReviewModal from './HideReviewModal';
 
 function AdminReview() {
     return (
@@ -139,105 +142,9 @@ function AdminReview() {
                 </div>
             </div>
 
-            <div className="modal fade" id="viewReviewModal" tabIndex={-1}>
-                <div className="modal-dialog modal-lg modal-dialog-centered">
-                    <div className="modal-content">
-                        <div className="modal-header">
-                            <h5 className="modal-title">Review Details - RV001</h5>
-                            <button className="btn-close" data-bs-dismiss="modal" />
-                        </div>
-
-                        <div className="modal-body">
-                            <div className="row">
-                                <div className="col-md-6 mb-3">
-                                    <label className="text-muted small">Customer</label>
-                                    <p>Nguyen Van An</p>
-                                </div>
-                                <div className="col-md-6 mb-3">
-                                    <label className="text-muted small">Product</label>
-                                    <p>Handmade Bracelet</p>
-                                </div>
-                                <div className="col-md-6 mb-3">
-                                    <label className="text-muted small">Rating</label>
-                                    <p className="text-warning">★★★★★ (5/5)</p>
-                                </div>
-                                <div className="col-md-6 mb-3">
-                                    <label className="text-muted small">Review Date</label>
-                                    <p>20/11/2026</p>
-                                </div>
-                                <div className="col-12 mb-3">
-                                    <label className="text-muted small">Comment</label>
-                                    <div className="border rounded p-3">
-                                        Beautiful product and good quality. The handmade details are excellent.
-                                    </div>
-                                </div>
-                                <div className="col-12">
-                                    <label className="text-muted small">Review Status</label>
-                                    <p><span className="badge bg-success">Published</span></p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div className="modal-footer">
-                            <button className="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div className="modal fade" id="approveReviewModal" tabIndex={-1}>
-                <div className="modal-dialog modal-dialog-centered">
-                    <div className="modal-content">
-                        <div className="modal-header">
-                            <h5 className="modal-title">Approve Review</h5>
-                            <button className="btn-close" data-bs-dismiss="modal" />
-                        </div>
-
-                        <div className="modal-body">
-                            <p>Are you sure you want to approve this review?</p>
-                            <div className="alert alert-warning mb-0">
-                                <strong>Review ID:</strong> RV002
-                                <br />
-                                <strong>Customer:</strong> Tran Thi Binh
-                                <br />
-                                <strong>Product:</strong> Knitted Teddy Bear
-                            </div>
-                        </div>
-
-                        <div className="modal-footer">
-                            <button className="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                            <button className="btn btn-success" data-bs-dismiss="modal">Approve</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div className="modal fade" id="hideReviewModal" tabIndex={-1}>
-                <div className="modal-dialog modal-dialog-centered">
-                    <div className="modal-content">
-                        <div className="modal-header">
-                            <h5 className="modal-title">Hide Review</h5>
-                            <button className="btn-close" data-bs-dismiss="modal" />
-                        </div>
-
-                        <div className="modal-body">
-                            <p>Are you sure you want to hide this review?</p>
-                            <div className="alert alert-warning mb-0">
-                                <strong>Review ID:</strong> RV001
-                                <br />
-                                <strong>Customer:</strong> Nguyen Van An
-                                <br />
-                                <strong>Product:</strong> Handmade Bracelet
-                            </div>
-                        </div>
-
-                        <div className="modal-footer">
-                            <button className="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                            <button className="btn btn-danger" data-bs-dismiss="modal">Hide Review</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <ViewReviewModal />
+            <ApproveReviewModal />
+            <HideReviewModal />
         </div>
     );
 }
