@@ -1,4 +1,7 @@
 import React from 'react';
+import AddPromotionModal from './AddPromotionModal';
+import EditPromotionModal from './EditPromotionModal';
+import DeletePromotionModal from './DeletePromotionModal';
 
 function AdminPromotion() {
     return (
@@ -158,166 +161,9 @@ function AdminPromotion() {
                 </div>
             </div>
 
-            <div className="modal fade" id="addPromotionModal" tabIndex={-1}>
-                <div className="modal-dialog modal-lg modal-dialog-centered">
-                    <div className="modal-content">
-                        <div className="modal-header">
-                            <h5 className="modal-title">Create Promotion</h5>
-                            <button className="btn-close" data-bs-dismiss="modal" />
-                        </div>
-
-                        <div className="modal-body">
-                            <div className="row">
-                                <div className="col-md-6 mb-3">
-                                    <label className="form-label">Promotion Name</label>
-                                    <input className="form-control" placeholder="Enter promotion name" />
-                                </div>
-                                <div className="col-md-6 mb-3">
-                                    <label className="form-label">Coupon Code</label>
-                                    <input className="form-control" placeholder="Enter coupon code" />
-                                </div>
-                                <div className="col-md-6 mb-3">
-                                    <label className="form-label">Discount Type</label>
-                                    <select className="form-select">
-                                        <option>Percentage Discount</option>
-                                        <option>Fixed Amount</option>
-                                        <option>Free Shipping</option>
-                                    </select>
-                                </div>
-                                <div className="col-md-6 mb-3">
-                                    <label className="form-label">Discount Value</label>
-                                    <input type="number" className="form-control" placeholder="Enter discount value" />
-                                </div>
-                                <div className="col-md-6 mb-3">
-                                    <label className="form-label">Minimum Order Value</label>
-                                    <input type="number" className="form-control" placeholder="Enter minimum order" />
-                                </div>
-                                <div className="col-md-6 mb-3">
-                                    <label className="form-label">Usage Limit</label>
-                                    <input type="number" className="form-control" placeholder="Enter usage limit" />
-                                </div>
-                                <div className="col-md-6 mb-3">
-                                    <label className="form-label">Start Date</label>
-                                    <input type="date" className="form-control" />
-                                </div>
-                                <div className="col-md-6 mb-3">
-                                    <label className="form-label">End Date</label>
-                                    <input type="date" className="form-control" />
-                                </div>
-                                <div className="col-md-6 mb-3">
-                                    <label className="form-label">Status</label>
-                                    <select className="form-select">
-                                        <option>Active</option>
-                                        <option>Scheduled</option>
-                                        <option>Inactive</option>
-                                    </select>
-                                </div>
-                                <div className="col-md-6 mb-3">
-                                    <label className="form-label">Description</label>
-                                    <input className="form-control" placeholder="Enter description" />
-                                </div>
-                            </div>
-                        </div>
-
-                        <div className="modal-footer">
-                            <button className="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                            <button className="btn btn-primary" data-bs-dismiss="modal">Create Promotion</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div className="modal fade" id="editPromotionModal" tabIndex={-1}>
-                <div className="modal-dialog modal-lg modal-dialog-centered">
-                    <div className="modal-content">
-                        <div className="modal-header">
-                            <h5 className="modal-title">Edit Promotion</h5>
-                            <button className="btn-close" data-bs-dismiss="modal" />
-                        </div>
-
-                        <div className="modal-body">
-                            <div className="row">
-                                <div className="col-md-6 mb-3">
-                                    <label className="form-label">Promotion Name</label>
-                                    <input className="form-control" defaultValue="Welcome Discount" />
-                                </div>
-                                <div className="col-md-6 mb-3">
-                                    <label className="form-label">Coupon Code</label>
-                                    <input className="form-control" defaultValue="WELCOME10" />
-                                </div>
-                                <div className="col-md-6 mb-3">
-                                    <label className="form-label">Discount Type</label>
-                                    <select className="form-select" defaultValue="Percentage Discount">
-                                        <option>Percentage Discount</option>
-                                        <option>Fixed Amount</option>
-                                        <option>Free Shipping</option>
-                                    </select>
-                                </div>
-                                <div className="col-md-6 mb-3">
-                                    <label className="form-label">Discount Value</label>
-                                    <input type="number" className="form-control" defaultValue="10" />
-                                </div>
-                                <div className="col-md-6 mb-3">
-                                    <label className="form-label">Minimum Order Value</label>
-                                    <input type="number" className="form-control" defaultValue="100000" />
-                                </div>
-                                <div className="col-md-6 mb-3">
-                                    <label className="form-label">Usage Limit</label>
-                                    <input type="number" className="form-control" defaultValue="500" />
-                                </div>
-                                <div className="col-md-6 mb-3">
-                                    <label className="form-label">Start Date</label>
-                                    <input type="date" className="form-control" defaultValue="2026-11-01" />
-                                </div>
-                                <div className="col-md-6 mb-3">
-                                    <label className="form-label">End Date</label>
-                                    <input type="date" className="form-control" defaultValue="2026-11-30" />
-                                </div>
-                                <div className="col-md-6 mb-3">
-                                    <label className="form-label">Status</label>
-                                    <select className="form-select" defaultValue="Active">
-                                        <option>Active</option>
-                                        <option>Scheduled</option>
-                                        <option>Inactive</option>
-                                    </select>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div className="modal-footer">
-                            <button className="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                            <button className="btn btn-primary" data-bs-dismiss="modal">Save Changes</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div className="modal fade" id="deletePromotionModal" tabIndex={-1}>
-                <div className="modal-dialog modal-dialog-centered">
-                    <div className="modal-content">
-                        <div className="modal-header">
-                            <h5 className="modal-title">Delete Promotion</h5>
-                            <button className="btn-close" data-bs-dismiss="modal" />
-                        </div>
-
-                        <div className="modal-body">
-                            <p>Are you sure you want to delete this promotion?</p>
-                            <div className="alert alert-warning mb-0">
-                                <strong>Welcome Discount</strong>
-                                <br />
-                                Coupon Code: WELCOME10
-                                <br />
-                                Discount: 10%
-                            </div>
-                        </div>
-
-                        <div className="modal-footer">
-                            <button className="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                            <button className="btn btn-danger" data-bs-dismiss="modal">Delete Promotion</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <AddPromotionModal />
+            <EditPromotionModal />
+            <DeletePromotionModal />
         </div>
     );
 }

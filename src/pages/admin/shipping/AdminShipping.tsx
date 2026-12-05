@@ -1,4 +1,6 @@
 import React from 'react';
+import ShipmentDetailsModal from './ShipmentDetailsModal';
+import UpdateShipmentModal from './UpdateShipmentModal';
 
 function AdminShipping() {
     return (
@@ -151,124 +153,8 @@ function AdminShipping() {
                 </div>
             </div>
 
-            <div className="modal fade" id="shipmentDetailsModal" tabIndex={-1}>
-                <div className="modal-dialog modal-lg modal-dialog-centered">
-                    <div className="modal-content">
-                        <div className="modal-header">
-                            <h5 className="modal-title">Shipment Details - SHP001</h5>
-                            <button className="btn-close" data-bs-dismiss="modal" />
-                        </div>
-
-                        <div className="modal-body">
-                            <h6 className="fw-bold mb-3">Order Information</h6>
-                            <div className="row">
-                                <div className="col-md-6 mb-3">
-                                    <label className="text-muted small">Shipment ID</label>
-                                    <p>SHP001</p>
-                                </div>
-                                <div className="col-md-6 mb-3">
-                                    <label className="text-muted small">Order ID</label>
-                                    <p>#ORD001</p>
-                                </div>
-                                <div className="col-md-6 mb-3">
-                                    <label className="text-muted small">Customer</label>
-                                    <p>Nguyen Van An</p>
-                                </div>
-                                <div className="col-md-6 mb-3">
-                                    <label className="text-muted small">Phone</label>
-                                    <p>0901234567</p>
-                                </div>
-                                <div className="col-md-12 mb-3">
-                                    <label className="text-muted small">Delivery Address</label>
-                                    <p>123 Nguyen Trai, District 1, Ho Chi Minh City</p>
-                                </div>
-                                <div className="col-md-6 mb-3">
-                                    <label className="text-muted small">Shipping Provider</label>
-                                    <p>Giao Hàng Nhanh</p>
-                                </div>
-                                <div className="col-md-6 mb-3">
-                                    <label className="text-muted small">Tracking Number</label>
-                                    <p>GHN2026001</p>
-                                </div>
-                                <div className="col-md-6 mb-3">
-                                    <label className="text-muted small">Shipping Fee</label>
-                                    <p>25.000đ</p>
-                                </div>
-                                <div className="col-md-6 mb-3">
-                                    <label className="text-muted small">Expected Delivery</label>
-                                    <p>25/11/2026</p>
-                                </div>
-                                <div className="col-md-12">
-                                    <label className="text-muted small">Shipping Status</label>
-                                    <p><span className="badge bg-primary">In Transit</span></p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div className="modal-footer">
-                            <button className="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div className="modal fade" id="updateShipmentModal" tabIndex={-1}>
-                <div className="modal-dialog modal-dialog-centered">
-                    <div className="modal-content">
-                        <div className="modal-header">
-                            <h5 className="modal-title">Update Shipment</h5>
-                            <button className="btn-close" data-bs-dismiss="modal" />
-                        </div>
-
-                        <div className="modal-body">
-                            <div className="mb-3">
-                                <label className="form-label">Shipment ID</label>
-                                <input className="form-control" defaultValue="SHP001" readOnly />
-                            </div>
-
-                            <div className="mb-3">
-                                <label className="form-label">Shipping Provider</label>
-                                <select className="form-select" defaultValue="Giao Hàng Nhanh">
-                                    <option>Giao Hàng Nhanh</option>
-                                    <option>Viettel Post</option>
-                                    <option>Giao Hàng Tiết Kiệm</option>
-                                </select>
-                            </div>
-
-                            <div className="mb-3">
-                                <label className="form-label">Tracking Number</label>
-                                <input className="form-control" defaultValue="GHN2026001" />
-                            </div>
-
-                            <div className="mb-3">
-                                <label className="form-label">Shipping Status</label>
-                                <select className="form-select" defaultValue="In Transit">
-                                    <option>Preparing</option>
-                                    <option>In Transit</option>
-                                    <option>Delivered</option>
-                                    <option>Failed</option>
-                                    <option>Returned</option>
-                                </select>
-                            </div>
-
-                            <div className="mb-3">
-                                <label className="form-label">Expected Delivery</label>
-                                <input type="date" className="form-control" defaultValue="2026-11-25" />
-                            </div>
-
-                            <div className="mb-3">
-                                <label className="form-label">Note</label>
-                                <textarea className="form-control" rows={3} placeholder="Enter note" />
-                            </div>
-                        </div>
-
-                        <div className="modal-footer">
-                            <button className="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                            <button className="btn btn-primary" data-bs-dismiss="modal">Save Changes</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <ShipmentDetailsModal />
+            <UpdateShipmentModal />
         </div>
     );
 }
