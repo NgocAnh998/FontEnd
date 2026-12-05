@@ -42,6 +42,7 @@ function Vouchers() {
     const [message, setMessage] = useState("");
 
     const [today, setToday] = useState(() => getDayNumber(new Date()));
+    const [nearestFirst, setNearestFirst] = useState(false);
 
     useEffect(() => {
         const updateToday = () => setToday(getDayNumber(new Date()));
@@ -64,6 +65,18 @@ function Vouchers() {
     const filteredVouchers = currentVouchers.filter((voucher) => {
         return activeFilter === "all" || voucher.status === activeFilter;
     });
+
+    if (nearestFirst) {
+        const priority = (voucher: (typeof currentVouchers)[number]) => {
+            if (voucher.status !== "available" || voucher.daysLeft === null) {
+                return Number.MAX_SAFE_INTEGER;
+            }
+
+            return voucher.daysLeft;
+        };
+
+        filteredVouchers.sort((a, b) => priority(a) - priority(b));
+    }
 
     const copyVoucher = async (code) => {
         try {
@@ -123,6 +136,13 @@ function Vouchers() {
                 <button className={`voucher-filter-btn ${activeFilter === "used" ? "active" : ""}`} onClick={() => setActiveFilter("used")}>Đã sử dụng</button>
                 <button className={`voucher-filter-btn ${activeFilter === "expired" ? "active" : ""}`} onClick={() => setActiveFilter("expired")}>Hết hạn</button>
             </div>
+
+            {(activeFilter === "all" || activeFilter === "available") && (
+                <div className="form-check mb-3">
+                    <input id="voucher-priority" type="checkbox" className="form-check-input" checked={nearestFirst} onChange={(event) => setNearestFirst(event.target.checked)} />
+                    <label htmlFor="voucher-priority" className="form-check-label">Ưu tiên mã dùng được có hạn gần nhất</label>
+                </div>
+            )}
 
             <div className="voucher-list">
                 {filteredVouchers.map((voucher) => (
