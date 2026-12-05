@@ -9,6 +9,7 @@ import {
     PURGE,
     REGISTER
 } from "redux-persist";
+import storage from "redux-persist/es/storage";
 
 import ProductListSlice from "./slice/ProductListSlice";
 import WishlistSlice from "./slice/WishlistSlice";
