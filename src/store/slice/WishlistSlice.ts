@@ -1,4 +1,5 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import { deleteProduct } from "./ProductListSlice";
 
 interface WishlistState {
     items: string[];
@@ -32,14 +33,24 @@ const WishlistSlice = createSlice({
             } else {
                 state.items.splice(index, 1);
             }
+        },
+
+        clearWishlist: (state) => {
+            state.items = [];
         }
+    },
+    extraReducers: (builder) => {
+        builder.addCase(deleteProduct, (state, action) => {
+            state.items = state.items.filter((id) => id !== action.payload);
+        });
     }
 });
 
 export const {
     addToWishlist,
     removeFromWishlist,
-    toggleWishlist
+    toggleWishlist,
+    clearWishlist
 } = WishlistSlice.actions;
 
 export default WishlistSlice.reducer;

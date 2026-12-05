@@ -4,6 +4,8 @@ import type { Product } from '../../types/product';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { selectIsFavorite } from '../../store/selectors';
 import { toggleWishlist } from '../../store/slice/WishlistSlice';
+import { addToCart } from '../../store/slice/CartSlice';
+import { showToast } from '../../store/slice/ToastSlice';
 
 function ProductItem({ product }: { product: Product }) {
     const dispatch = useAppDispatch();
@@ -16,6 +18,11 @@ function ProductItem({ product }: { product: Product }) {
 
     const handleWishlist = () => {
         dispatch(toggleWishlist(product.id));
+    };
+
+    const handleAddToCart = () => {
+        dispatch(addToCart(product));
+        dispatch(showToast(`Đã thêm "${product.name}" vào giỏ hàng`));
     };
 
     return (
@@ -86,12 +93,24 @@ function ProductItem({ product }: { product: Product }) {
                         {product.inStock ? 'Còn hàng' : 'Hết hàng'}
                     </span>
 
-                    <Link
-                        to={`/products/${product.id}`}
-                        className="btn btn-outline-primary mt-auto"
-                    >
-                        Xem chi tiết
-                    </Link>
+                    <div className="d-flex gap-2 mt-auto">
+                        <Link
+                            to={`/products/${product.id}`}
+                            className="btn btn-outline-primary flex-grow-1"
+                        >
+                            Xem chi tiết
+                        </Link>
+
+                        <button
+                            type="button"
+                            className="btn btn-primary"
+                            onClick={handleAddToCart}
+                            disabled={!product.inStock}
+                            aria-label="Thêm vào giỏ hàng"
+                        >
+                            <i className="bi bi-cart-plus"></i>
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>

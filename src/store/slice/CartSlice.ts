@@ -1,5 +1,7 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type { CartItem, Product } from "../../types/product";
+import { deleteProduct } from "./ProductListSlice";
+import { placeOrder } from "./OrdersSlice";
 
 interface CartState {
     items: CartItem[];
@@ -61,6 +63,17 @@ const CartSlice = createSlice({
         clearCart: (state) => {
             state.items = [];
         }
+    },
+    extraReducers: (builder) => {
+        builder
+            .addCase(deleteProduct, (state, action) => {
+                state.items = state.items.filter(
+                    (item) => item.id !== action.payload
+                );
+            })
+            .addCase(placeOrder, (state) => {
+                state.items = [];
+            });
     }
 });
 

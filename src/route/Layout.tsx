@@ -1,6 +1,7 @@
 import { Outlet } from 'react-router-dom';
 import Header from '../components/common/Header';
 import Footer from '../components/common/Footer';
+import ToastContainer from '../components/common/ToastContainer';
 
 function Layout() {
     return (
@@ -12,6 +13,8 @@ function Layout() {
             </main>
 
             <Footer />
+
+            <ToastContainer />
         </div>
     );
 }

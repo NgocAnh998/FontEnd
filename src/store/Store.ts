@@ -14,23 +14,21 @@ import storage from "redux-persist/es/storage";
 import ProductListSlice from "./slice/ProductListSlice";
 import WishlistSlice from "./slice/WishlistSlice";
 import CartSlice from "./slice/CartSlice";
-
-const storage = {
-    getItem: async (key: string) => localStorage.getItem(key),
-    setItem: async (key: string, value: string) => localStorage.setItem(key, value),
-    removeItem: async (key: string) => localStorage.removeItem(key)
-};
+import ToastSlice from "./slice/ToastSlice";
+import OrdersSlice from "./slice/OrdersSlice";
 
 const rootReducer = combineReducers({
     products: ProductListSlice,
     wishlist: WishlistSlice,
-    cart: CartSlice
+    cart: CartSlice,
+    orders: OrdersSlice,
+    toast: ToastSlice
 });
 
 const persistConfig = {
     key: "root",
     storage,
-    whitelist: ["wishlist", "cart"]
+    whitelist: ["wishlist", "cart", "orders"]
 };
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);
