@@ -1,5 +1,4 @@
-import { useState } from "react";
-import "./Vouchers.css";
+import { useEffect, useState } from "react";import "./Vouchers.css";
 import ProfileMenu from "../../components/Profile/ProfileMenu.tsx";
 
 const initialVouchers = [
@@ -12,15 +11,54 @@ const initialVouchers = [
 
 const formatPrice = (price) => price.toLocaleString("vi-VN") + "đ";
 
+function getDayNumber(date: Date) {
+    return Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000;
+}
+
+function getDaysLeft(expiry: string, today: number) {
+    const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(expiry);
+    if (!match) return null;
+
+    const day = Number(match[1]);
+    const month = Number(match[2]);
+    const year = Number(match[3]);
+    const date = new Date(year, month - 1, day);
+
+    if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) {
+        return null;
+    }
+
+    return getDayNumber(date) - today;
+}
+
 function Vouchers() {
     const [vouchers, setVouchers] = useState(initialVouchers);
     const [activeFilter, setActiveFilter] = useState("all");
     const [voucherCode, setVoucherCode] = useState("");
     const [message, setMessage] = useState("");
 
-    const filteredVouchers = vouchers.filter((voucher) => {
-        if (activeFilter === "all") return true;
-        return voucher.status === activeFilter;
+    const [today, setToday] = useState(() => getDayNumber(new Date()));
+
+    useEffect(() => {
+        const updateToday = () => setToday(getDayNumber(new Date()));
+        const timer = window.setInterval(updateToday, 60000);
+        window.addEventListener("focus", updateToday);
+
+        return () => {
+            window.clearInterval(timer);
+            window.removeEventListener("focus", updateToday);
+        };
+    }, []);
+
+    const currentVouchers = vouchers.map((voucher) => {
+        const daysLeft = getDaysLeft(voucher.expiry, today);
+        const hasExpired = voucher.status === "available" && daysLeft !== null && daysLeft < 0;
+
+        return { ...voucher, daysLeft, status: hasExpired ? "expired" : voucher.status };
+    });
+
+    const filteredVouchers = currentVouchers.filter((voucher) => {
+        return activeFilter === "all" || voucher.status === activeFilter;
     });
 
     const copyVoucher = async (code) => {
