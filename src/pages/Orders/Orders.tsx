@@ -126,6 +126,8 @@ function Orders() {
     const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
     const [keyword, setKeyword] = useState("");
     const searchText = keyword.trim().toLowerCase();
+    const [sortBy, setSortBy] = useState("default");
+
 
     const filteredOrders = orders.filter((order) => {
         const matchStatus = activeFilter === "all" || order.status === activeFilter;
@@ -134,6 +136,18 @@ function Orders() {
 
         return matchStatus && (matchCode || matchItem);
     });
+
+    if (sortBy === "total-asc") {
+        filteredOrders.sort((a, b) => a.total - b.total);
+    } else if (sortBy === "total-desc") {
+        filteredOrders.sort((a, b) => b.total - a.total);
+    }
+
+    const resetOrderFilters = () => {
+        setKeyword("");
+        setActiveFilter("all");
+        setSortBy("default");
+    };
 
     const handleCancelOrder = (orderId: string) => {
         const confirmCancel = window.confirm( "Bạn có chắc chắn muốn hủy đơn hàng này?" );
@@ -183,6 +197,16 @@ function Orders() {
                         <label htmlFor="order-search" className="form-label fw-semibold">Tìm trong đơn hàng</label>
                         <input id="order-search" type="search" className="form-control" placeholder="Nhập mã đơn hoặc tên sản phẩm" value={keyword} onChange={(event) => setKeyword(event.target.value)} />
                         <small className="text-muted" role="status">Tìm thấy {filteredOrders.length} đơn hàng</small>
+                    </div>
+
+                    <div className="d-flex flex-wrap align-items-center gap-2 mb-3">
+                        <label htmlFor="order-sort" className="fw-semibold">Sắp xếp</label>
+                        <select id="order-sort" className="form-select w-auto" value={sortBy} onChange={(event) => setSortBy(event.target.value)}>
+                            <option value="default">Thứ tự ban đầu</option>
+                            <option value="total-asc">Tổng tiền tăng dần</option>
+                            <option value="total-desc">Tổng tiền giảm dần</option>
+                        </select>
+                        <button type="button" className="btn btn-outline-secondary" onClick={resetOrderFilters} disabled={!keyword && activeFilter === "all" && sortBy === "default"}>Đặt lại bộ lọc</button>
                     </div>
 
                     {/* Danh sách đơn hàng */}
