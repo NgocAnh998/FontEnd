@@ -3,7 +3,24 @@ import { useState } from "react";
 import "./Orders.css";
 import ProfileMenu from "../../components/Profile/ProfileMenu.tsx";
 
-const initialOrders = [
+type OrderStatus = "pending" | "processing" | "shipping" | "completed" | "cancelled";
+
+type OrderItem = {
+    name: string;
+    image: string;
+    price: number;
+    quantity: number;
+};
+
+type Order = {
+    id: string;
+    date: string;
+    status: OrderStatus;
+    total: number;
+    items: OrderItem[];
+};
+
+const initialOrders: Order[] = [
     {
         id: "HD202611001",
         date: "25/11/2026",
@@ -100,21 +117,19 @@ const filters = [
     { label: "Đã hủy", value: "cancelled" },
 ];
 
-function formatPrice(price) {
-    return price.toLocaleString("vi-VN") + " ₫";
+function formatPrice(price: number) {    return price.toLocaleString("vi-VN") + " ₫";
 }
 
 function Orders() {
     const [orders, setOrders] = useState(initialOrders);
     const [activeFilter, setActiveFilter] = useState("all");
-    const [selectedOrder, setSelectedOrder] = useState(null);
-
+    const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
     const filteredOrders = orders.filter((order) => {
         if (activeFilter === "all") return true;
         return order.status === activeFilter;
     });
 
-    const handleCancelOrder = (orderId) => {
+    const handleCancelOrder = (orderId: string) => {
         const confirmCancel = window.confirm( "Bạn có chắc chắn muốn hủy đơn hàng này?" );
 
         if (!confirmCancel) return;
