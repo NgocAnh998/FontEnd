@@ -74,7 +74,7 @@ export const router = createBrowserRouter([
             },
             {
                 path: "profile",
-                element: <Profile />
+                element: <RequireAuth><Profile /></RequireAuth>
             },
             {
                 path: "login",
@@ -82,17 +82,29 @@ export const router = createBrowserRouter([
             },
             { path: "register", element: <Register /> },
             { path: "forgot-password", element: <ForgotPassword /> },
-            { path:"/profile/orders", element:<Orders /> },
-            { path: "/profile/vouchers", element: <Vouchers/>},
-            { path: "/profile/addresses", element: <Addresses />},
-            { path: "/profile/messages", element: <Messages />},
+            {
+                path: "/profile/orders",
+                element: <RequireAuth><Orders /></RequireAuth>
+            },
+            {
+                path: "/profile/vouchers",
+                element: <RequireAuth><Vouchers /></RequireAuth>
+            },
+            {
+                path: "/profile/addresses",
+                element: <RequireAuth><Addresses /></RequireAuth>
+            },
+            {
+                path: "/profile/messages",
+                element: <RequireAuth><Messages /></RequireAuth>
+            },
 
 
         ]
     },
     {
         path: "/admin",
-        element: <LayoutAdmin />,
+        element: <RequireAuth adminOnly><LayoutAdmin /></RequireAuth>,
         errorElement: <Error />,
         children: [
             {

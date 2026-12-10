@@ -25,10 +25,12 @@ import promotionReducer from "./slice/PromotionSlice";
 import reviewReducer from "./slice/ReviewSlice";
 import supportReducer from "./slice/SupportSlice";
 import categoryReducer from "./slice/CategorySlice";
+import authReducer from "./slice/AuthSlice";
 
 // Tên bên trái là tên mà component dùng khi đọc state.
 // Ví dụ: state.category, state.inventory, state.orders.items.
 const rootReducer = combineReducers({
+    auth: authReducer,
     products: productsReducer,
     wishlist: wishlistReducer,
     cart: cartReducer,
@@ -49,6 +51,7 @@ const persistConfig = {
     key: "root-v2",
     storage,
     whitelist: [
+        "auth",
         "products",
         "wishlist",
         "cart",

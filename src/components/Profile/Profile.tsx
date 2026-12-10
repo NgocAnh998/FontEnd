@@ -1,10 +1,18 @@
 import { useState } from "react";
 import ProfileMenu from "./ProfileMenu";
+import { useAppDispatch, useAppSelector } from "../../store/hooks";
+import { selectCurrentUser, selectUsers } from "../../store/selectors";
+import { updateUser } from "../../store/slice/UsersSlice";
 
 function Profile() {
-    const [fullName, setFullName] = useState("Nguyễn Văn An");
-    const [email, setEmail] = useState("nguyenvanan@gmail.com");
-    const [phone, setPhone] = useState("0912345678");
+    const dispatch = useAppDispatch();
+
+    const currentUser = useAppSelector(selectCurrentUser);
+    const users = useAppSelector(selectUsers);
+
+    const [fullName, setFullName] = useState(currentUser?.fullName ?? "");
+    const [email, setEmail] = useState(currentUser?.email ?? "");
+    const [phone, setPhone] = useState(currentUser?.phone ?? "");
 
     const [avatar, setAvatar] = useState(
         "https://placehold.co/150x150?text=Avatar"
@@ -43,24 +51,62 @@ function Profile() {
         setMessage("");
         setError("");
 
-        if (!fullName.trim()) {
+        if (!currentUser) {
+            setError("Bạn chưa đăng nhập.");
             return;
         }
 
-        if (!isValidEmail(email)) {
+        if (!fullName.trim()) {
+            setError("Vui lòng nhập họ và tên.");
+            return;
+        }
+
+        const normalizedEmail = email.trim().toLowerCase();
+
+        if (!isValidEmail(normalizedEmail)) {
             setError("Email không đúng định dạng.");
             return;
         }
 
-        if (!/^0\d{9}$/.test(phone)) {
-            setError("Số điện thoại phải có 10 chữ số và bắt đầu bằng 0.");
+        if (!/^[0-9]{10,11}$/.test(phone.trim())) {
+            setError("Số điện thoại phải có 10 hoặc 11 chữ số.");
             return;
         }
 
+        // Kiểm tra email có bị trùng với tài khoản khác không
+        const emailExists = users.some(
+            (user) => user.id !== currentUser.id &&
+                user.email.toLowerCase() === normalizedEmail
+        );
+
+        if (emailExists) {
+            setError("Email này đã được tài khoản khác sử dụng.");
+            return;
+        }
+
+        // Cập nhật thông tin người dùng trong Redux
+        dispatch(updateUser({
+            ...currentUser,
+            fullName: fullName.trim(),
+            email: normalizedEmail,
+            phone: phone.trim(),
+            verified: normalizedEmail === currentUser.email.toLowerCase()
+                ? currentUser.verified
+                : false
+        }));
+
         setMessage("Cập nhật thông tin cá nhân thành công!");
-
     };
+    const resetProfile = () => {
+        if (!currentUser) return;
 
+        setFullName(currentUser.fullName);
+        setEmail(currentUser.email);
+        setPhone(currentUser.phone);
+        setMessage("");
+        setError("");
+        setAvatar("https://placehold.co/150x150?text=Avatar");
+    };
 
     return (
         <div className="row g-4">
@@ -135,6 +181,7 @@ function Profile() {
                                             </button>
 
                                             <button type="submit" className="btn btn-success px-4" > Lưu thay đổi </button>
+                                            <button type="button" className="btn btn-light" onClick={resetProfile}>Đặt lại</button>
                                         </div>
                                     </form>
 

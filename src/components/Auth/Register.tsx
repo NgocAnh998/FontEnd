@@ -1,8 +1,19 @@
 import { useState, type FormEvent } from "react";
-import { Link } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 import PasswordInput from "./PasswordInput";
 
+import { useAppDispatch, useAppSelector } from "../../store/hooks";
+import { selectUsers, selectCurrentUser } from "../../store/selectors";
+import { addUser, type AdminUserRecord } from "../../store/slice/UsersSlice";
+import { DEMO_PASSWORD } from "../../data/mockAuth";
+
 function Register() {
+    const dispatch = useAppDispatch();
+    const navigate = useNavigate();
+
+    const users = useAppSelector(selectUsers);
+    const currentUser = useAppSelector(selectCurrentUser);
+
     const [fullName, setFullName] = useState("");
     const [email, setEmail] = useState("");
     const [phone, setPhone] = useState("");
@@ -18,12 +29,14 @@ function Register() {
             return;
         }
 
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        const normalizedEmail = email.trim().toLowerCase();
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
             setError("Email không đúng định dạng.");
             return;
         }
 
-        if (!/^[0-9]{10,11}$/.test(phone)) {
+        if (!/^[0-9]{10,11}$/.test(phone.trim())) {
             setError("Số điện thoại phải có 10 hoặc 11 chữ số.");
             return;
         }
@@ -38,9 +51,52 @@ function Register() {
             return;
         }
 
+        // Đồ án Frontend sử dụng mật khẩu demo
+        if (password !== DEMO_PASSWORD) {
+            setError("Phiên bản mô phỏng sử dụng mật khẩu 123456.");
+            return;
+        }
+
+        // Kiểm tra email đã tồn tại chưa
+        const emailExists = users.some(
+            (user) => user.email.toLowerCase() === normalizedEmail
+        );
+
+        if (emailExists) {
+            setError("Email này đã được đăng ký.");
+            return;
+        }
+
+        // Tạo người dùng mới
+        const newUser: AdminUserRecord = {
+            id: crypto.randomUUID(),
+            fullName: fullName.trim(),
+            email: normalizedEmail,
+            phone: phone.trim(),
+            gender: "",
+            address: "",
+            role: "customer",
+            orderCount: 0,
+            totalSpent: 0,
+            registeredAt: new Intl.DateTimeFormat("sv-SE").format(new Date()),
+            lastLogin: "",
+            verified: false,
+            status: "active"
+        };
+
+        // Thêm tài khoản vào Redux
+        dispatch(addUser(newUser));
+
         setError("");
-        alert("Đăng ký thành công! (Đây là chức năng mô phỏng)");
+
+        alert("Đăng ký tài khoản thành công!");
+
+        navigate("/login", { replace: true });
     };
+
+    if (currentUser) {
+        return <Navigate to={currentUser.role === "admin" ? "/admin" : "/"} replace />;
+    }
 
     return (
         <div className="row justify-content-center py-4">
@@ -49,9 +105,7 @@ function Register() {
                     <div className="text-center mb-4">
                         <i className="bi bi-person-plus fs-1 text-accent"></i>
                         <h2 className="section-title mt-2 mb-2">Tạo tài khoản</h2>
-                        <p className="text-muted-custom mb-0">
-                            Đăng ký để khám phá những sản phẩm handmade độc đáo.
-                        </p>
+                        <p className="text-muted-custom mb-0">Đăng ký để khám phá những sản phẩm handmade độc đáo.</p>
                     </div>
 
                     <form onSubmit={submitRegister} noValidate>
@@ -63,13 +117,7 @@ function Register() {
                                     <i className="bi bi-person"></i>
                                 </span>
 
-                                <input
-                                    type="text"
-                                    className="form-control py-2"
-                                    placeholder="Nhập họ và tên"
-                                    value={fullName}
-                                    onChange={(e) => setFullName(e.target.value)}
-                                />
+                                <input type="text" className="form-control py-2" placeholder="Nhập họ và tên" value={fullName} onChange={(e) => setFullName(e.target.value)} />
                             </div>
                         </div>
 
@@ -82,13 +130,7 @@ function Register() {
                                         <i className="bi bi-envelope"></i>
                                     </span>
 
-                                    <input
-                                        type="email"
-                                        className="form-control py-2"
-                                        placeholder="example@gmail.com"
-                                        value={email}
-                                        onChange={(e) => setEmail(e.target.value)}
-                                    />
+                                    <input type="email" className="form-control py-2" placeholder="example@gmail.com" value={email} onChange={(e) => setEmail(e.target.value)} />
                                 </div>
                             </div>
 
@@ -100,33 +142,20 @@ function Register() {
                                         <i className="bi bi-telephone"></i>
                                     </span>
 
-                                    <input
-                                        type="tel"
-                                        className="form-control py-2"
-                                        placeholder="Nhập số điện thoại"
-                                        value={phone}
-                                        onChange={(e) => setPhone(e.target.value)}
-                                    />
+                                    <input type="tel" className="form-control py-2" placeholder="Nhập số điện thoại" value={phone} onChange={(e) => setPhone(e.target.value)} />
                                 </div>
                             </div>
                         </div>
 
                         <div className="mb-3">
                             <label className="form-label fw-semibold">Mật khẩu</label>
-                            <PasswordInput
-                                value={password}
-                                placeholder="Tối thiểu 6 ký tự"
-                                onChange={setPassword}
-                            />
+                            <PasswordInput value={password} placeholder="Nhập mật khẩu demo" onChange={setPassword} />
+                            <div className="form-text">Phiên bản mô phỏng sử dụng mật khẩu 123456.</div>
                         </div>
 
                         <div className="mb-3">
                             <label className="form-label fw-semibold">Xác nhận mật khẩu</label>
-                            <PasswordInput
-                                value={confirmPassword}
-                                placeholder="Nhập lại mật khẩu"
-                                onChange={setConfirmPassword}
-                            />
+                            <PasswordInput value={confirmPassword} placeholder="Nhập lại mật khẩu" onChange={setConfirmPassword} />
                         </div>
 
                         {error && (
@@ -136,22 +165,16 @@ function Register() {
                             </div>
                         )}
 
-                        <button type="submit" className="btn btn-primary w-100 py-2 fw-semibold">
-                            Đăng ký
-                        </button>
+                        <button type="submit" className="btn btn-primary w-100 py-2 fw-semibold">Đăng ký</button>
                     </form>
 
                     <div className="text-center mt-4">
                         <span className="text-muted-custom">Bạn đã có tài khoản?</span>{" "}
-                        <Link to="/login" className="text-accent fw-semibold">
-                            Đăng nhập
-                        </Link>
+                        <Link to="/login" className="text-accent fw-semibold">Đăng nhập</Link>
                     </div>
 
                     <div className="text-center mt-3">
-                        <Link to="/" className="text-muted-custom small">
-                            ← Quay lại trang chủ
-                        </Link>
+                        <Link to="/" className="text-muted-custom small">Quay lại trang chủ</Link>
                     </div>
                 </div>
             </div>

@@ -31,3 +31,31 @@ export const selectCartTotal = createSelector([selectCartItems], (items) =>
 export const selectOrders = (state: RootState) => state.orders.items;
 
 export const selectOrderCount = (state: RootState) => state.orders.items.length;
+
+// Lấy danh sách người dùng
+export const selectUsers = (state: RootState) => state.users;
+
+// Lấy trạng thái xác thực
+export const selectAuth = (state: RootState) => state.auth;
+
+// Lấy ID người dùng đang đăng nhập
+export const selectCurrentUserId = (state: RootState) => state.auth.userId;
+
+// Lấy người dùng đang đăng nhập
+export const selectCurrentUser = (state: RootState) => {
+    if (!state.auth.isAuthenticated) {
+        return null;
+    }
+
+    return state.users.find(
+        (user) => user.id === state.auth.userId && user.status === "active"
+    ) ?? null;
+};
+
+// Kiểm tra đã đăng nhập chưa
+export const selectIsAuthenticated = (state: RootState) =>
+    selectCurrentUser(state) !== null;
+
+// Kiểm tra có phải Admin không
+export const selectIsAdmin = (state: RootState) =>
+    selectCurrentUser(state)?.role === "admin";
