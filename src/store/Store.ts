@@ -1,7 +1,7 @@
 import { combineReducers, configureStore } from "@reduxjs/toolkit";
 import {
-    persistStore,
     persistReducer,
+    persistStore,
     FLUSH,
     REHYDRATE,
     PAUSE,
@@ -11,24 +11,57 @@ import {
 } from "redux-persist";
 import storage from "redux-persist/es/storage";
 
-import ProductListSlice from "./slice/ProductListSlice";
-import WishlistSlice from "./slice/WishlistSlice";
-import CartSlice from "./slice/CartSlice";
-import ToastSlice from "./slice/ToastSlice";
-import OrdersSlice from "./slice/OrdersSlice";
+import productsReducer from "./slice/ProductListSlice";
+import wishlistReducer from "./slice/WishlistSlice";
+import cartReducer from "./slice/CartSlice";
+import ordersReducer from "./slice/OrdersSlice";
+import toastReducer from "./slice/ToastSlice";
+import usersReducer from "./slice/UsersSlice";
 
+import inventoryReducer from "./slice/InventorySlice";
+import paymentReducer from "./slice/PaymentSlice";
+import shippingReducer from "./slice/ShippingSlice";
+import promotionReducer from "./slice/PromotionSlice";
+import reviewReducer from "./slice/ReviewSlice";
+import supportReducer from "./slice/SupportSlice";
+import categoryReducer from "./slice/CategorySlice";
+
+// Tên bên trái là tên mà component dùng khi đọc state.
+// Ví dụ: state.category, state.inventory, state.orders.items.
 const rootReducer = combineReducers({
-    products: ProductListSlice,
-    wishlist: WishlistSlice,
-    cart: CartSlice,
-    orders: OrdersSlice,
-    toast: ToastSlice
+    products: productsReducer,
+    wishlist: wishlistReducer,
+    cart: cartReducer,
+    orders: ordersReducer,
+    toast: toastReducer,
+    users: usersReducer,
+    inventory: inventoryReducer,
+    payment: paymentReducer,
+    shipping: shippingReducer,
+    promotion: promotionReducer,
+    review: reviewReducer,
+    support: supportReducer,
+    category: categoryReducer
 });
 
+// Lưu các nhánh dữ liệu này vào trình duyệt để dùng lại sau khi F5.
 const persistConfig = {
     key: "root-v2",
     storage,
-    whitelist: ["wishlist", "cart", "orders"]
+    whitelist: [
+        "products",
+        "wishlist",
+        "cart",
+        "orders",
+        "users",
+        "inventory",
+        "payment",
+        "shipping",
+        "promotion",
+        "review",
+        "support",
+        "category"
+    ]
 };
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);

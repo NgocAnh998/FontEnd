@@ -1,270 +1,140 @@
-import React from 'react';
+import { useRef, useState, type FormEvent } from 'react';
+import DataTable from 'datatables.net-react';
+import DT from 'datatables.net-dt';
+import 'datatables.net-dt/css/dataTables.dataTables.min.css';
+import 'datatables.net-buttons-dt';
+import 'datatables.net-buttons-dt/css/buttons.dataTables.min.css';
+import { useAppSelector, useAppDispatch } from '../../../store/hooks';
+import { addCategory, updateCategory, deleteCategory, type Category } from '../../../store/slice/CategorySlice';
 
-function AdminCategory() {
+DataTable.use(DT);
+
+export default function AdminCategory() {
+    const rows = useAppSelector(state => state.category);
+    const dispatch = useAppDispatch();
+    const dialog = useRef<HTMLDialogElement>(null);
+    const confirmDialog = useRef<HTMLDialogElement>(null);
+    const [confirmation, setConfirmation] = useState<{ title: string; id: string; save: () => void } | null>(null);
+    function askConfirmation(title: string, id: string, save: () => void) {
+        setConfirmation({ title, id, save });
+        confirmDialog.current?.showModal();
+    }
+
+    const [selectedId, setSelectedId] = useState('');
+    const [editing, setEditing] = useState(false);
+    const selected = rows.find(item => item.id === selectedId);
+
+    function open(id: string, edit: boolean) {
+        setSelectedId(id);
+        setEditing(edit);
+        dialog.current?.showModal();
+    }
+
+    function save(event: FormEvent<HTMLFormElement>) {
+        event.preventDefault();
+        const form = new FormData(event.currentTarget);
+        const read = (name: string) => String(form.get(name) ?? '').trim();
+        const item: Category = {
+            id: selected?.id ?? crypto.randomUUID(),
+            name: read('name'),
+            description: read('description'),
+            productCount: selected?.productCount ?? 0,
+            created: selected?.created ?? new Intl.DateTimeFormat('sv-SE').format(new Date()),
+            status: read('status'),
+        };
+        if (!item.name || rows.some(row => row.id !== item.id && row.name.toLowerCase() === item.name.toLowerCase())) { window.alert('Tên hoặc mã trống hay bị trùng.'); return; }
+        dispatch(selected ? updateCategory(item) : addCategory(item));
+        dialog.current?.close();
+    }
+
     return (
         <div className="container-fluid p-4">
-            <div className="d-flex justify-content-between align-items-center mb-4">
-                <div>
-                    <h3 className="fw-bold mb-1">Category Management</h3>
-                    <p className="text-muted mb-0">
-                        Manage handmade product categories.
-                    </p>
-                </div>
-
-                <button className="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addCategoryModal">
-                    + Add Category
-                </button>
+            <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+                <h3 className="fw-bold mb-0">Quản lý danh mục</h3>
+                <button className="btn btn-primary" onClick={() => open('', true)}>Thêm mới</button>
             </div>
-
             <div className="row g-3 mb-4">
-                <div className="col-md-4"><div className="card shadow-sm"><div className="card-body">
-                    <h6 className="text-muted">Total Categories</h6>
-                    <h3>12</h3>
-                </div></div></div>
-                <div className="col-md-4"><div className="card shadow-sm"><div className="card-body">
-                    <h6 className="text-muted">Active Categories</h6>
-                    <h3 className="text-success">10</h3>
-                </div></div></div>
-                <div className="col-md-4"><div className="card shadow-sm"><div className="card-body">
-                    <h6 className="text-muted">Hidden Categories</h6>
-                    <h3 className="text-danger">2</h3>
-                </div></div></div>
-            </div>
-
-            <div className="card shadow-sm">
-                <div className="card-header bg-white">
-                    <h5 className="mb-0">Product Categories</h5>
-                </div>
-
-                <div className="card-body">
-                    <div className="row g-2 mb-3">
-                        <div className="col-md-5">
-                            <input className="form-control" placeholder="Search category..." />
-                        </div>
-                        <div className="col-md-4">
-                            <select className="form-select">
-                                <option>All Statuses</option>
-                                <option>Active</option>
-                                <option>Hidden</option>
-                            </select>
-                        </div>
-                        <div className="col-md-3">
-                            <button className="btn btn-secondary w-100">Search</button>
+                <div className="col-md-6 col-xl-3">
+                    <div className="card shadow-sm h-100">
+                        <div className="card-body">
+                            <h6 className="text-muted">Tổng</h6>
+                            <h3 className=" mb-0">{rows.length}</h3>
                         </div>
                     </div>
-
-                    <div className="table-responsive">
-                        <table className="table table-bordered table-hover align-middle">
-                            <thead className="table-light">
-                            <tr>
-                                <th>ID</th>
-                                <th>Category Name</th>
-                                <th>Description</th>
-                                <th>Total Products</th>
-                                <th>Created Date</th>
-                                <th>Status</th>
-                                <th>Action</th>
-                            </tr>
-                            </thead>
-
-                            <tbody>
-                            <tr>
-                                <td>CAT001</td>
-                                <td>Handmade Jewelry</td>
-                                <td>Bracelets, necklaces and handmade accessories.</td>
-                                <td>35</td>
-                                <td>10/01/2026</td>
-                                <td><span className="badge bg-success">Active</span></td>
-                                <td>
-                                    <button className="btn btn-warning btn-sm me-1 mb-1" data-bs-toggle="modal" data-bs-target="#editCategoryModal">Edit</button>
-                                    <button className="btn btn-danger btn-sm mb-1" data-bs-toggle="modal" data-bs-target="#deleteCategoryModal">Delete</button>
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td>CAT002</td>
-                                <td>Knitted Products</td>
-                                <td>Knitted dolls, bags and handmade clothes.</td>
-                                <td>28</td>
-                                <td>15/02/2026</td>
-                                <td><span className="badge bg-success">Active</span></td>
-                                <td>
-                                    <button className="btn btn-warning btn-sm me-1 mb-1" data-bs-toggle="modal" data-bs-target="#editCategoryModal">Edit</button>
-                                    <button className="btn btn-danger btn-sm mb-1" data-bs-toggle="modal" data-bs-target="#deleteCategoryModal">Delete</button>
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td>CAT003</td>
-                                <td>Home Decoration</td>
-                                <td>Handmade candles, frames and ornaments.</td>
-                                <td>42</td>
-                                <td>20/03/2026</td>
-                                <td><span className="badge bg-success">Active</span></td>
-                                <td>
-                                    <button className="btn btn-warning btn-sm me-1 mb-1" data-bs-toggle="modal" data-bs-target="#editCategoryModal">Edit</button>
-                                    <button className="btn btn-danger btn-sm mb-1" data-bs-toggle="modal" data-bs-target="#deleteCategoryModal">Delete</button>
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td>CAT004</td>
-                                <td>Handmade Pottery</td>
-                                <td>Handmade ceramic cups, bowls and vases.</td>
-                                <td>15</td>
-                                <td>05/04/2026</td>
-                                <td><span className="badge bg-secondary">Hidden</span></td>
-                                <td>
-                                    <button className="btn btn-warning btn-sm me-1 mb-1" data-bs-toggle="modal" data-bs-target="#editCategoryModal">Edit</button>
-                                    <button className="btn btn-danger btn-sm mb-1" data-bs-toggle="modal" data-bs-target="#deleteCategoryModal">Delete</button>
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td>CAT005</td>
-                                <td>Handmade Bags</td>
-                                <td>Handcrafted fabric bags and accessories.</td>
-                                <td>20</td>
-                                <td>12/05/2026</td>
-                                <td><span className="badge bg-success">Active</span></td>
-                                <td>
-                                    <button className="btn btn-warning btn-sm me-1 mb-1" data-bs-toggle="modal" data-bs-target="#editCategoryModal">Edit</button>
-                                    <button className="btn btn-danger btn-sm mb-1" data-bs-toggle="modal" data-bs-target="#deleteCategoryModal">Delete</button>
-                                </td>
-                            </tr>
-                            </tbody>
-                        </table>
+                </div>
+                <div className="col-md-6 col-xl-3">
+                    <div className="card shadow-sm h-100">
+                        <div className="card-body">
+                            <h6 className="text-muted">Đang hoạt động</h6>
+                            <h3 className="text-success mb-0">{rows.filter(item => item.status === 'Active').length}</h3>
+                        </div>
                     </div>
                 </div>
-            </div>
-
-            <div className="modal fade" id="addCategoryModal" tabIndex={-1}>
-                <div className="modal-dialog modal-lg modal-dialog-centered">
-                    <div className="modal-content">
-                        <div className="modal-header">
-                            <h5 className="modal-title">Add New Category</h5>
-                            <button className="btn-close" data-bs-dismiss="modal" />
-                        </div>
-
-                        <div className="modal-body">
-                            <div className="mb-3">
-                                <label className="form-label">Category Name</label>
-                                <input className="form-control" placeholder="Enter category name" />
-                            </div>
-
-                            <div className="mb-3">
-                                <label className="form-label">Parent Category</label>
-                                <select className="form-select">
-                                    <option>No Parent Category</option>
-                                    <option>Handmade Jewelry</option>
-                                    <option>Knitted Products</option>
-                                    <option>Home Decoration</option>
-                                    <option>Handmade Pottery</option>
-                                </select>
-                            </div>
-
-                            <div className="mb-3">
-                                <label className="form-label">Description</label>
-                                <textarea className="form-control" rows={3} placeholder="Enter category description" />
-                            </div>
-
-                            <div className="mb-3">
-                                <label className="form-label">Status</label>
-                                <select className="form-select">
-                                    <option>Active</option>
-                                    <option>Hidden</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div className="modal-footer">
-                            <button className="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                            <button className="btn btn-primary" data-bs-dismiss="modal">Add Category</button>
+                <div className="col-md-6 col-xl-3">
+                    <div className="card shadow-sm h-100">
+                        <div className="card-body">
+                            <h6 className="text-muted">Đã ẩn</h6>
+                            <h3 className="text-warning mb-0">{rows.filter(item => item.status === 'Hidden').length}</h3>
                         </div>
                     </div>
                 </div>
             </div>
-
-            <div className="modal fade" id="editCategoryModal" tabIndex={-1}>
-                <div className="modal-dialog modal-lg modal-dialog-centered">
-                    <div className="modal-content">
-                        <div className="modal-header">
-                            <h5 className="modal-title">Edit Category</h5>
-                            <button className="btn-close" data-bs-dismiss="modal" />
+            <div className="table-responsive">
+                <DataTable data={rows} className="display w-100" columns={[
+                    { data: 'id', title: "Mã", render: DT.render.text() },
+                    { data: 'name', title: "Tên danh mục", render: DT.render.text() },
+                    { data: 'description', title: "Mô tả", render: DT.render.text() },
+                    { data: 'productCount', title: "Tổng sản phẩm", render: DT.render.text() },
+                    { data: 'created', title: "Ngày tạo", render: DT.render.text() },
+                    { data: 'status', title: "Trạng thái", render: DT.render.text() },
+                    { data: 'id', title: 'Thao tác', className: 'no-export', searchable: false, orderable: false }
+                ]} slots={{
+                    6: (id: string, type: string, _item: Category) => type === 'display' ? (
+                        <div className="d-flex flex-wrap gap-1">
+                            <button className="btn btn-sm btn-primary" onClick={() => open(id, false)}>Xem</button>
+                            <button className="btn btn-sm btn-warning" onClick={() => open(id, true)}>Sửa</button>
+                            <button className="btn btn-sm btn-danger" onClick={() => { askConfirmation("Xóa bản ghi", id, () => dispatch(deleteCategory(id))); }}>Xóa</button>
                         </div>
-
-                        <div className="modal-body">
-                            <div className="mb-3">
-                                <label className="form-label">Category ID</label>
-                                <input className="form-control" defaultValue="CAT001" readOnly />
-                            </div>
-
-                            <div className="mb-3">
-                                <label className="form-label">Category Name</label>
-                                <input className="form-control" defaultValue="Handmade Jewelry" />
-                            </div>
-
-                            <div className="mb-3">
-                                <label className="form-label">Parent Category</label>
-                                <select className="form-select" defaultValue="No Parent Category">
-                                    <option>No Parent Category</option>
-                                    <option>Handmade Jewelry</option>
-                                    <option>Knitted Products</option>
-                                    <option>Home Decoration</option>
-                                    <option>Handmade Pottery</option>
-                                </select>
-                            </div>
-
-                            <div className="mb-3">
-                                <label className="form-label">Description</label>
-                                <textarea className="form-control" rows={3} defaultValue="Bracelets, necklaces and handmade accessories." />
-                            </div>
-
-                            <div className="mb-3">
-                                <label className="form-label">Status</label>
-                                <select className="form-select" defaultValue="Active">
-                                    <option>Active</option>
-                                    <option>Hidden</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div className="modal-footer">
-                            <button className="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                            <button className="btn btn-primary" data-bs-dismiss="modal">Save Changes</button>
-                        </div>
-                    </div>
-                </div>
+                    ) : ''
+                }} options={{ layout: { topStart: { buttons: [
+                                { extend: 'copy', text: 'Sao chép', exportOptions: { columns: ':not(.no-export)' } },
+                                { extend: 'csv', text: 'CSV', bom: true, exportOptions: { columns: ':not(.no-export)' } },
+                                { extend: 'print', text: 'In', exportOptions: { columns: ':not(.no-export)' } }
+                            ] } },
+                    language: { search: 'Tìm kiếm:', emptyTable: 'Chưa có dữ liệu', zeroRecords: 'Không tìm thấy kết quả', info: 'Đang xem _START_ đến _END_ trong tổng _TOTAL_ mục', paginate: { next: 'Sau', previous: 'Trước' } }, paging: true, searching: true, ordering: true, order: [] }} />
             </div>
-
-            <div className="modal fade" id="deleteCategoryModal" tabIndex={-1}>
-                <div className="modal-dialog modal-dialog-centered">
-                    <div className="modal-content">
-                        <div className="modal-header">
-                            <h5 className="modal-title">Delete Category</h5>
-                            <button className="btn-close" data-bs-dismiss="modal" />
-                        </div>
-
-                        <div className="modal-body">
-                            <p>Are you sure you want to delete this category?</p>
-                            <div className="alert alert-warning mb-0">
-                                <strong>Handmade Jewelry</strong>
-                                <br />
-                                Category ID: CAT001
-                                <br />
-                                Total Products: 35
-                            </div>
-                        </div>
-
-                        <div className="modal-footer">
-                            <button className="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                            <button className="btn btn-danger" data-bs-dismiss="modal">Delete Category</button>
-                        </div>
-                    </div>
+            <dialog ref={confirmDialog} aria-label="Xác nhận thao tác" className="rounded border-0 shadow p-4" style={{ width: 'min(480px, 92vw)' }} onClose={() => setConfirmation(null)}>
+                <h5>{confirmation?.title}</h5>
+                <p>Xác nhận thao tác cho bản ghi <strong>{confirmation?.id}</strong>?</p>
+                <div className="d-flex justify-content-end gap-2">
+                    <button className="btn btn-secondary" onClick={() => confirmDialog.current?.close()}>Hủy</button>
+                    <button className="btn btn-primary" onClick={() => { confirmation?.save(); confirmDialog.current?.close(); }}>Xác nhận</button>
                 </div>
-            </div>
+            </dialog>
+            <dialog ref={dialog} className="rounded border-0 shadow p-4" style={{ width: "min(640px, 92vw)", maxHeight: "90vh" }} onClose={() => { setSelectedId(''); setEditing(false); }}>
+                {editing ? (
+                    <form key={selectedId || "new"} onSubmit={save}>
+                        <h5>{selected ? "Cập nhật" : "Thêm mới"}</h5>
+                        <div className="row g-3">
+                            <label className="col-md-6">Tên danh mục<input name="name" type="text" className="form-control" defaultValue={selected?.name} required /></label>
+                            <label className="col-md-6">Mô tả<input name="description" type="text" className="form-control" defaultValue={selected?.description} required /></label>
+                            <label className="col-md-6">Trạng thái<select name="status" className="form-select" defaultValue={selected?.status}> <option value="Active">Active</option><option value="Hidden">Hidden</option> </select></label>
+                        </div>
+                        <div className="d-flex justify-content-end gap-2 mt-4"><button className="btn btn-primary me-2" type="submit">Lưu</button>
+                            <button className="btn btn-secondary" type="button" onClick={() => dialog.current?.close()}>Đóng</button></div>
+                    </form>
+                ) : (
+                    <div>
+                        <h5 className="mb-3">Chi tiết {selectedId}</h5>
+                        <p><strong>Tên danh mục: </strong>{selected?.name}</p>
+                        <p><strong>Mô tả: </strong>{selected?.description}</p>
+                        <p><strong>Tổng sản phẩm: </strong>{selected?.productCount}</p>
+                        <p><strong>Ngày tạo: </strong>{selected?.created}</p>
+                        <p><strong>Trạng thái: </strong>{selected?.status}</p>
+                        <button className="btn btn-secondary" onClick={() => dialog.current?.close()}>Đóng</button>
+                    </div>
+                )}
+            </dialog>
         </div>
     );
 }
-
-export default AdminCategory;
