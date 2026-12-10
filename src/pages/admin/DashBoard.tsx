@@ -1,109 +1,73 @@
-import StatCard from "./StatCard";
+import { useAppSelector } from '../../store/hooks';
+import type { OrderStatus } from '../../store/slice/OrdersSlice';
+import StatCard from './StatCard';
+import DataTable from 'datatables.net-react';
+import DT from 'datatables.net-dt';
+import 'datatables.net-dt/css/dataTables.dataTables.min.css';
+import 'datatables.net-buttons-dt';
+import 'datatables.net-buttons-dt/css/buttons.dataTables.min.css';
 
-const stats = [
-    { title: "Total Products", value: "120", note: "Products in store", icon: "bi-box-seam", color: "success" },
-    { title: "Total Users", value: "350", note: "Registered users", icon: "bi-people", color: "primary" },
-    { title: "Total Orders", value: "85", note: "Orders received", icon: "bi-cart-check", color: "warning" },
-    { title: "Revenue", value: "25.000.000đ", note: "Total revenue", icon: "bi-cash-coin", color: "info" }
-] as const;
+DataTable.use(DT);
 
-const orderStatus = [
-    { label: "Completed", percent: 60, color: "success" },
-    { label: "Processing", percent: 25, color: "warning" },
-    { label: "Cancelled", percent: 15, color: "danger" }
-];
+const orderLabels: Record<OrderStatus, string> = {
+    pending: 'Chờ xác nhận',
+    processing: 'Đang xử lý',
+    shipping: 'Đang giao',
+    completed: 'Đã giao',
+    cancelled: 'Đã hủy'
+};
 
-const activities = [
-    { id: 1, text: "New order received", date: "20/11/2026", status: "Completed", badge: "text-bg-success" },
-    { id: 2, text: "New user registered", date: "20/11/2026", status: "New", badge: "text-bg-primary" },
-    { id: 3, text: "Product inventory updated", date: "19/11/2026", status: "Updated", badge: "text-bg-warning" }
-];
+export default function DashboardAdmin() {
+    const products = useAppSelector((state) => state.products);
+    const orders = useAppSelector((state) => state.orders.items);
+    const usersCount = useAppSelector((state) => 'users' in state && Array.isArray(state.users) ? state.users.length : null);
+    const revenue = orders.reduce((sum, order) => order.status === 'completed' ? sum + order.total : sum, 0);
 
-function DashboardAdmin() {
+    const stats = [
+        { title: 'Sản phẩm', value: String(products.length), note: 'Trong danh mục', icon: 'bi-box-seam', color: 'success' },
+        { title: 'Người dùng', value: usersCount === null ? '—' : String(usersCount), note: usersCount === null ? 'Chưa nối UsersSlice' : 'Tài khoản đã đăng ký', icon: 'bi-people', color: 'primary' },
+        { title: 'Đơn hàng', value: String(orders.length), note: 'Mọi trạng thái', icon: 'bi-cart-check', color: 'warning' },
+        { title: 'Tổng giá trị đơn đã giao', value: revenue.toLocaleString('vi-VN') + ' ₫', note: 'Từ các đơn hoàn tất', icon: 'bi-cash-coin', color: 'info' }
+    ] as const;
+
+    const rows = orders.map((order) => ({
+        id: order.id,
+        values: [order.date.split('/').reverse().join('-'), order.total, orderLabels[order.status]]
+    }));
+
     return (
-        <div>
-            <div className="mb-4">
-                <h2 className="fw-bold">Admin Dashboard</h2>
-                <p className="text-muted">Overview of your store activities.</p>
-            </div>
-
-            <div className="row g-4 mb-4">
-                {stats.map((item) => (
-                    <StatCard key={item.title} {...item} />
+        <div className="container-fluid px-0">
+            <h3 className="fw-bold mb-4">Tổng quan quản trị</h3>
+            <div className="row g-3 mb-4">
+                {stats.map((stat) => (
+                    <StatCard key={stat.title} {...stat} />
                 ))}
             </div>
 
-            <div className="row g-4">
-                <div className="col-lg-4">
-                    <div className="card border-0 shadow-sm h-100">
-                        <div className="card-header bg-white py-3">
-                            <h5 className="mb-0">Order Status</h5>
-                        </div>
+            <h5>Trạng thái đơn hàng</h5>
+            <div className="d-flex flex-wrap gap-2 mb-4">
+                {Object.entries(orderLabels).map(([status, label]) => (
+                    <span className="badge text-bg-light border" key={status}>
+                        {label}: {orders.filter((order) => order.status === status).length}
+                    </span>
+                ))}
+            </div>
 
-                        <div className="card-body">
-                            {orderStatus.map((item) => (
-                                <div className="mb-3" key={item.label}>
-                                    <div className="d-flex justify-content-between small mb-1">
-                                        <span>{item.label}</span>
-                                        <span className="fw-semibold">{item.percent}%</span>
-                                    </div>
-
-                                    <div className="progress" style={{ height: "8px" }}>
-                                        <div
-                                            className={`progress-bar bg-${item.color}`}
-                                            role="progressbar"
-                                            style={{ width: `${item.percent}%` }}
-                                            aria-valuenow={item.percent}
-                                            aria-valuemin={0}
-                                            aria-valuemax={100}
-                                        ></div>
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </div>
-
-                <div className="col-lg-8">
-                    <div className="card border-0 shadow-sm h-100">
-                        <div className="card-header bg-white py-3">
-                            <h5 className="mb-0">Recent Activities</h5>
-                        </div>
-
-                        <div className="card-body">
-                            <div className="table-responsive">
-                                <table className="table table-hover align-middle mb-0">
-                                    <thead className="table-light">
-                                    <tr>
-                                        <th>#</th>
-                                        <th>Activity</th>
-                                        <th>Date</th>
-                                        <th>Status</th>
-                                    </tr>
-                                    </thead>
-
-                                    <tbody>
-                                    {activities.map((item) => (
-                                        <tr key={item.id}>
-                                            <td>{item.id}</td>
-                                            <td>{item.text}</td>
-                                            <td>{item.date}</td>
-                                            <td>
-                                                    <span className={`badge ${item.badge}`}>
-                                                        {item.status}
-                                                    </span>
-                                            </td>
-                                        </tr>
-                                    ))}
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <h5>Danh sách đơn hàng</h5>
+            <div className="table-responsive">
+                <DataTable data={rows} className="display w-100" columns={[
+                    { data: 'id', title: 'Mã đơn', render: DT.render.text() },
+                    { data: 'values.0', title: 'Ngày đặt', render: DT.render.text() },
+                    { data: 'values.1', title: 'Tổng tiền', render: DT.render.number('.', ',', 0, '', ' ₫') },
+                    { data: 'values.2', title: 'Trạng thái', render: DT.render.text() }
+                ]} options={{ layout: { topStart: { buttons: [
+                                { extend: 'copy', text: 'Sao chép', exportOptions: { columns: ':not(.no-export)' } },
+                                { extend: 'csv', text: 'CSV', bom: true, exportOptions: { columns: ':not(.no-export)' } },
+                                { extend: 'print', text: 'In', exportOptions: { columns: ':not(.no-export)' } }
+                            ] } },
+                    language: { search: 'Tìm kiếm:', emptyTable: 'Chưa có dữ liệu', zeroRecords: 'Không tìm thấy kết quả', info: 'Đang xem _START_ đến _END_ trong tổng _TOTAL_ mục', paginate: { next: 'Sau', previous: 'Trước' } }, order: [[1, 'desc']] }}
+                />
             </div>
         </div>
     );
 }
-
-export default DashboardAdmin;
