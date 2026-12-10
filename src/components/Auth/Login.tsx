@@ -20,6 +20,7 @@ function Login() {
             return;
         }
 
+
         setError("");
         alert("Đăng nhập thành công! (Đây là chức năng mô phỏng)");
     };
