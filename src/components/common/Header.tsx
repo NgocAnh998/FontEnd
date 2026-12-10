@@ -52,6 +52,12 @@ function Header() {
                                 Sản phẩm
                             </NavLink>
                         </li>
+                        <li className="nav-item">
+                            <NavLink className={linkClass} to="/compare">
+                                <i className="bi bi-columns-gap me-1"></i>
+                                So sánh
+                            </NavLink>
+                        </li>
 
                         <li className="nav-item">
                             <NavLink className={linkClass} to="/cart">
