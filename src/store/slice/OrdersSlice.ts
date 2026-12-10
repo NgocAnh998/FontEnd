@@ -126,6 +126,18 @@ const OrdersSlice = createSlice({
                 };
             }
         },
+        advanceOrderStatus: (state, action: PayloadAction<string>) => {
+            const order = state.items.find((item) => item.id === action.payload);
+            if (!order) return;
+
+            if (order.status === 'pending') {
+                order.status = 'processing';
+            } else if (order.status === 'processing') {
+                order.status = 'shipping';
+            } else if (order.status === 'shipping') {
+                order.status = 'completed';
+            }
+        },
 
         cancelOrder: (state, action: PayloadAction<string>) => {
             const order = state.items.find((item) => item.id === action.payload);
@@ -137,6 +149,8 @@ const OrdersSlice = createSlice({
     }
 });
 
-export const { placeOrder, cancelOrder } = OrdersSlice.actions;
+export const { placeOrder, advanceOrderStatus, cancelOrder } = OrdersSlice.actions;
+
+
 
 export default OrdersSlice.reducer;

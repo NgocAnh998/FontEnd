@@ -16,19 +16,23 @@ import WishlistSlice from "./slice/WishlistSlice";
 import CartSlice from "./slice/CartSlice";
 import ToastSlice from "./slice/ToastSlice";
 import OrdersSlice from "./slice/OrdersSlice";
+import usersReducer from './slice/UsersSlice';
 
 const rootReducer = combineReducers({
     products: ProductListSlice,
     wishlist: WishlistSlice,
     cart: CartSlice,
     orders: OrdersSlice,
-    toast: ToastSlice
+    toast: ToastSlice,
+    users: usersReducer,
 });
+
+
 
 const persistConfig = {
     key: "root-v2",
     storage,
-    whitelist: ["wishlist", "cart", "orders"]
+    whitelist: ["wishlist", "cart", "orders","products","users"]
 };
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);
