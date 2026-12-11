@@ -50,6 +50,42 @@ function Header() {
                         <li className="nav-item">
                             <NavLink className={linkClass} to="/products">Sản phẩm</NavLink>
                         </li>
+
+                        <li className="nav-item dropdown">
+                            <button type="button" className="nav-link dropdown-toggle px-3" data-bs-toggle="dropdown" aria-expanded="false">
+                                Khám phá
+                            </button>
+
+                            <ul className="dropdown-menu shadow-sm">
+                                <li>
+                                    <Link className="dropdown-item" to="/sale">
+                                        <i className="bi bi-tag me-2"></i>
+                                        Khuyến mãi
+                                    </Link>
+                                </li>
+                                <li>
+                                    <Link className="dropdown-item" to="/best-sellers">
+                                        <i className="bi bi-fire me-2"></i>
+                                        Bán chạy
+                                    </Link>
+                                </li>
+                                <li>
+                                    <Link className="dropdown-item" to="/new-arrivals">
+                                        <i className="bi bi-stars me-2"></i>
+                                        Hàng mới
+                                    </Link>
+                                </li>
+                                <li>
+                                    <hr className="dropdown-divider" />
+                                </li>
+                                <li>
+                                    <Link className="dropdown-item" to="/search">
+                                        <i className="bi bi-search me-2"></i>
+                                        Tìm kiếm
+                                    </Link>
+                                </li>
+                            </ul>
+                        </li>
                         <li className="nav-item">
                             <NavLink className={linkClass} to="/compare">
                                 <i className="bi bi-columns-gap me-1"></i>

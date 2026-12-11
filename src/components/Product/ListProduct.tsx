@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
 import { useAppSelector } from '../../store/hooks';
-import { selectProducts } from '../../store/selectors';
+import { selectActiveCategories, selectProducts } from '../../store/selectors';
 import EmptyState from '../common/EmptyState';
 import ProductItem from './ProductItem';
 import ProductFilter from './ProductFilter';
@@ -26,9 +26,11 @@ export default function ListProduct() {
         category: searchParams.get('category') || 'Tất cả'
     });
 
+    const activeCategories = useAppSelector(selectActiveCategories);
+
     const categories = [
         'Tất cả',
-        ...new Set(products.map((product) => product.category))
+        ...activeCategories.map((category) => category.name)
     ];
 
     const handleChange = (patch: Partial<FilterState>) => {
