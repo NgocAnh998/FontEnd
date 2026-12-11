@@ -7,6 +7,8 @@ import EmptyState from '../common/EmptyState';
 import ProductItem from './ProductItem';
 import ProductFilter from './ProductFilter';
 import type { FilterState } from './ProductFilter';
+import useAPIV1 from "../../hook/useAPIV1.tsx";
+import type {Product} from "../../types/product.ts";
 
 const defaultFilters: FilterState = {
     search: '',
