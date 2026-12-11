@@ -9,11 +9,13 @@ export interface Category {
     status: string;
 }
 
-const initialState: Category[] = [{"id": "CAT001", "name": "Handmade Jewelry", "description": "Bracelets, necklaces and handmade accessories.", "productCount": 35, "created": "2026-01-10", "status": "Active"},
-    {"id": "CAT002", "name": "Knitted Products", "description": "Knitted dolls, bags and handmade clothes.", "productCount": 28, "created": "2026-02-15", "status": "Active"},
-    {"id": "CAT003", "name": "Home Decoration", "description": "Handmade candles, frames and ornaments.", "productCount": 42, "created": "2026-03-20", "status": "Active"},
-    {"id": "CAT004", "name": "Handmade Pottery", "description": "Handmade ceramic cups, bowls and vases.", "productCount": 15, "created": "2026-04-05", "status": "Hidden"},
-    {"id": "CAT005", "name": "Handmade Bags", "description": "Handcrafted fabric bags and accessories.", "productCount": 20, "created": "2026-05-12", "status": "Active"}];
+const initialState: Category[] = [
+    { id: "CAT001", name: "Phụ kiện", description: "Túi xách, khăn choàng và phụ kiện thủ công.", productCount: 2, created: "2026-01-10", status: "Active" },
+    { id: "CAT002", name: "Đồ chơi", description: "Gấu bông len và đồ chơi handmade.", productCount: 1, created: "2026-02-15", status: "Active" },
+    { id: "CAT003", name: "Đồ gốm", description: "Cốc, bát và bình gốm làm thủ công.", productCount: 1, created: "2026-03-20", status: "Active" },
+    { id: "CAT004", name: "Trang sức", description: "Vòng tay, dây chuyền và trang sức handmade.", productCount: 1, created: "2026-04-05", status: "Active" },
+    { id: "CAT005", name: "Trang trí", description: "Nến thơm, khung ảnh và đồ trang trí nhà cửa.", productCount: 1, created: "2026-05-12", status: "Active" }
+];
 
 const slice = createSlice({
     name: 'category',

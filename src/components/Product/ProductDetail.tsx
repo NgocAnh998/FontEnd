@@ -1,6 +1,8 @@
 import { useParams, Link } from 'react-router-dom';
 import { addToCart } from '../../store/slice/CartSlice';
+import RelatedProducts from './RelatedProducts';
 import { showToast } from '../../store/slice/ToastSlice';
+import ProductReviews from './ProductReviews';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import {
     selectIsFavorite,
@@ -39,11 +41,7 @@ function ProductDetail() {
         ? Math.round((1 - product.price / product.originalPrice) * 100)
         : 0;
 
-    const relatedProducts = products.filter(
-        (item) =>
-            item.category === product.category &&
-            item.id !== product.id
-    );
+
 
     const handleAddToCart = () => {
         dispatch(addToCart(product));
@@ -208,22 +206,8 @@ function ProductDetail() {
                     </div>
                 </div>
             </div>
-
-            <div className="mt-5">
-                <h3 className="section-title mb-4">Sản phẩm liên quan</h3>
-
-                <div className="row g-4">
-                    {relatedProducts.length > 0 ? (
-                        relatedProducts.map((item) => (
-                            <ProductItem key={item.id} product={item} />
-                        ))
-                    ) : (
-                        <p className="text-muted-custom">
-                            Chưa có sản phẩm liên quan.
-                        </p>
-                    )}
-                </div>
-            </div>
+            <ProductReviews product={product} />
+            <RelatedProducts current={product} />
         </div>
     );
 }

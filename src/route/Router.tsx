@@ -11,8 +11,13 @@ import Register from "../components/Auth/Register";
 import LayoutAdmin from "./admin/LayoutAdmin.tsx";
 import DashboardAdmin from "../pages/admin/DashBoard.tsx";
 import Cart from "../components/Cart/Cart";
-
-
+import CategoryPage from "../components/Product/CategoryPage";
+import SearchResults from "../components/Product/SearchResults";
+import SalePage from "../components/Product/SalePage";
+import BestSellersPage from "../components/Product/BestSellersPage";
+import NewArrivalsPage from "../components/Product/NewArrivalsPage";
+import ComparePage from "../components/Product/ComparePage";
+import RequireAuth from "../components/Auth/RequireAuth";
 
 
 import ForgotPassword from "../components/Auth/ForgotPassword";
@@ -53,6 +58,12 @@ export const router = createBrowserRouter([
                 path: "products/:id",
                 element: <ProductDetail />
             },
+            { path: "categories/:name", element: <CategoryPage /> },
+            { path: "search", element: <SearchResults /> },
+            { path: "sale", element: <SalePage /> },
+            { path: "best-sellers", element: <BestSellersPage /> },
+            { path: "new-arrivals", element: <NewArrivalsPage /> },
+            { path: "compare", element: <ComparePage /> },
             {
                 path: "wishlist",
                 element: <Wishlist />
@@ -63,7 +74,7 @@ export const router = createBrowserRouter([
             },
             {
                 path: "profile",
-                element: <Profile />
+                element: <RequireAuth><Profile /></RequireAuth>
             },
             {
                 path: "login",
@@ -71,17 +82,29 @@ export const router = createBrowserRouter([
             },
             { path: "register", element: <Register /> },
             { path: "forgot-password", element: <ForgotPassword /> },
-            { path:"/profile/orders", element:<Orders /> },
-            { path: "/profile/vouchers", element: <Vouchers/>},
-            { path: "/profile/addresses", element: <Addresses />},
-            { path: "/profile/messages", element: <Messages />},
+            {
+                path: "/profile/orders",
+                element: <RequireAuth><Orders /></RequireAuth>
+            },
+            {
+                path: "/profile/vouchers",
+                element: <RequireAuth><Vouchers /></RequireAuth>
+            },
+            {
+                path: "/profile/addresses",
+                element: <RequireAuth><Addresses /></RequireAuth>
+            },
+            {
+                path: "/profile/messages",
+                element: <RequireAuth><Messages /></RequireAuth>
+            },
 
 
         ]
     },
     {
         path: "/admin",
-        element: <LayoutAdmin />,
+        element: <RequireAuth adminOnly><LayoutAdmin /></RequireAuth>,
         errorElement: <Error />,
         children: [
             {
