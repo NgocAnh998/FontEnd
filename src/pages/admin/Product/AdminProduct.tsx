@@ -6,7 +6,7 @@ import 'datatables.net-buttons-dt';
 import 'datatables.net-buttons-dt/css/buttons.dataTables.min.css';
 
 import { useAppDispatch, useAppSelector } from '../../../store/hooks';
-import { selectProductById, selectProducts } from '../../../store/selectors';
+import { selectActiveCategories, selectProductById, selectProducts } from '../../../store/selectors';
 import { addProduct, deleteProduct, updateProduct } from '../../../store/slice/ProductListSlice';
 import type { Product } from '../../../types/product';
 
@@ -17,6 +17,7 @@ type ProductAction = | { mode: 'add' } | { mode: 'edit' | 'delete'; id: string }
 function AdminProduct() {
     const dispatch = useAppDispatch();
     const products = useAppSelector(selectProducts);
+    const categories = useAppSelector(selectActiveCategories);
 
     const dialogRef = useRef<HTMLDialogElement>(null);
     const [action, setAction] = useState<ProductAction | null>(null);
@@ -206,7 +207,25 @@ function AdminProduct() {
                                     </label>
                                     <label className="col-md-6">
                                         <span className="form-label">Danh mục</span>
-                                        <input name="category" className="form-control" defaultValue={selectedProduct?.category} required />
+                                        <select
+                                            name="category"
+                                            className="form-select"
+                                            defaultValue={selectedProduct?.category ?? ''}
+                                            required
+                                        >
+                                            <option value="" disabled>Chọn danh mục</option>
+                                            {categories.map((category) => (
+                                                <option key={category.id} value={category.name}>
+                                                    {category.name}
+                                                </option>
+                                            ))}
+                                            {selectedProduct &&
+                                                !categories.some((category) => category.name === selectedProduct.category) && (
+                                                    <option value={selectedProduct.category}>
+                                                        {selectedProduct.category}
+                                                    </option>
+                                                )}
+                                        </select>
                                     </label>
                                     <label className="col-md-6">
                                         <span className="form-label">Giá bán</span>

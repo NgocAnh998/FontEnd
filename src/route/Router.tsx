@@ -17,7 +17,7 @@ import SalePage from "../components/Product/SalePage";
 import BestSellersPage from "../components/Product/BestSellersPage";
 import NewArrivalsPage from "../components/Product/NewArrivalsPage";
 import ComparePage from "../components/Product/ComparePage";
-
+import RequireAuth from "../components/Auth/RequireAuth";
 
 
 import ForgotPassword from "../components/Auth/ForgotPassword";

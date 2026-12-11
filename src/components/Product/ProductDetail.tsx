@@ -2,6 +2,7 @@ import { useParams, Link } from 'react-router-dom';
 import { addToCart } from '../../store/slice/CartSlice';
 import RelatedProducts from './RelatedProducts';
 import { showToast } from '../../store/slice/ToastSlice';
+import ProductReviews from './ProductReviews';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import {
     selectIsFavorite,
@@ -205,7 +206,7 @@ function ProductDetail() {
                     </div>
                 </div>
             </div>
-
+            <ProductReviews product={product} />
             <RelatedProducts current={product} />
         </div>
     );

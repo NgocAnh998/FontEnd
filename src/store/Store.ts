@@ -48,7 +48,7 @@ const rootReducer = combineReducers({
 
 // Lưu các nhánh dữ liệu này vào trình duyệt để dùng lại sau khi F5.
 const persistConfig = {
-    key: "root-v2",
+    key: "root-v3",
     storage,
     whitelist: [
         "auth",
