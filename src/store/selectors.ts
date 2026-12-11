@@ -59,3 +59,17 @@ export const selectIsAuthenticated = (state: RootState) =>
 // Kiểm tra có phải Admin không
 export const selectIsAdmin = (state: RootState) =>
     selectCurrentUser(state)?.role === "admin";
+
+// Lấy danh sách đơn hàng của người dùng đang đăng nhập
+export const selectMyOrders = createSelector(
+    [selectOrders, selectCurrentUser],
+    (orders, currentUser) => {
+        if (!currentUser) {
+            return [];
+        }
+
+        return orders.filter(
+            (order) => order.userId === currentUser.id
+        );
+    }
+);

@@ -3,87 +3,11 @@ import { useState } from "react";
 import "./Orders.css";
 import ProfileMenu from "../../components/Profile/ProfileMenu.tsx";
 
-type OrderStatus = "pending" | "processing" | "shipping" | "completed" | "cancelled";
+import { useAppDispatch, useAppSelector } from "../../store/hooks";
+import { selectMyOrders } from "../../store/selectors";
+import { cancelOrder } from "../../store/slice/OrdersSlice";
 
-type OrderItem = {
-    name: string;
-    image: string;
-    price: number;
-    quantity: number;
-};
 
-type Order = {
-    id: string;
-    date: string;
-    status: OrderStatus;
-    total: number;
-    items: OrderItem[];
-};
-
-const initialOrders: Order[] = [
-    {
-        id: "HD202611001",
-        date: "25/11/2026",
-        status: "pending",
-        total: 350000,
-        items: [
-            {
-                name: "Túi tote handmade",
-                image: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=300",
-                price: 150000,
-                quantity: 1,
-            },
-            {
-                name: "Móc khóa len",
-                image: "https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=300",
-                price: 100000,
-                quantity: 2,
-            },
-        ],
-    },
-    {
-        id: "HD202611002",
-        date: "23/11/2026",
-        status: "shipping",
-        total: 280000,
-        items: [
-            {
-                name: "Hoa len handmade",
-                image: "https://images.unsplash.com/photo-1494972308805-463bc619d34e?w=300",
-                price: 280000,
-                quantity: 1,
-            },
-        ],
-    },
-    {
-        id: "HD202611003",
-        date: "20/11/2026",
-        status: "completed",
-        total: 420000,
-        items: [
-            {
-                name: "Gấu bông handmade",
-                image: "https://images.unsplash.com/photo-1559454403-b8fb88521f11?w=300",
-                price: 420000,
-                quantity: 1,
-            },
-        ],
-    },
-    {
-        id: "HD202611004",
-        date: "18/11/2026",
-        status: "cancelled",
-        total: 120000,
-        items: [
-            {
-                name: "Vòng tay handmade",
-                image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=300",
-                price: 120000,
-                quantity: 1,
-            },
-        ],
-    },
-];
 
 const statusInfo = {
     pending: {
@@ -121,12 +45,23 @@ function formatPrice(price: number) {    return price.toLocaleString("vi-VN") + 
 }
 
 function Orders() {
-    const [orders, setOrders] = useState(initialOrders);
+    const dispatch = useAppDispatch();
+
+    // Lấy đơn hàng từ Redux Store
+    const orders = useAppSelector(selectMyOrders);
+
+    // State quản lý giao diện
     const [activeFilter, setActiveFilter] = useState("all");
-    const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
+    const [selectedOrderId, setSelectedOrderId] = useState<string | null>(null);
     const [keyword, setKeyword] = useState("");
-    const searchText = keyword.trim().toLowerCase();
     const [sortBy, setSortBy] = useState("default");
+
+    const searchText = keyword.trim().toLowerCase();
+
+    // Luôn lấy thông tin mới nhất của đơn hàng
+    const selectedOrder = orders.find(
+        (order) => order.id === selectedOrderId
+    );
 
 
     const filteredOrders = orders.filter((order) => {
@@ -150,21 +85,28 @@ function Orders() {
     };
 
     const handleCancelOrder = (orderId: string) => {
-        const confirmCancel = window.confirm( "Bạn có chắc chắn muốn hủy đơn hàng này?" );
+        const order = orders.find(
+            (item) => item.id === orderId
+        );
+
+        // Kiểm tra điều kiện hủy đơn
+        if (!order || order.status !== "pending") {
+            alert("Đơn hàng này không thể hủy!");
+            return;
+        }
+
+        const confirmCancel = window.confirm(
+            "Bạn có chắc chắn muốn hủy đơn hàng này?"
+        );
 
         if (!confirmCancel) return;
 
-        setOrders((prevOrders) =>
-            prevOrders.map((order) =>
-                order.id === orderId
-                    ? { ...order, status: "cancelled" }
-                    : order
-            )
-        );
+        // Cập nhật trạng thái trong Redux
+        dispatch(cancelOrder(orderId));
 
-        setSelectedOrder(null);
+        // Đóng modal chi tiết
+        setSelectedOrderId(null);
     };
-
     return (
         <div className="row g-4">
             <div className="col-12 col-md-4 col-lg-3">
@@ -248,7 +190,7 @@ function Orders() {
                                             </div>
 
                                             <div className="order-actions">
-                                                <button className="btn btn-outline-secondary btn-sm" onClick={() => setSelectedOrder(order)} > Xem chi tiết </button>
+                                                <button className="btn btn-outline-secondary btn-sm" onClick={() => setSelectedOrderId(order.id)} > Xem chi tiết </button>
 
                                                 {order.status === "pending" && ( <button className="btn btn-outline-danger btn-sm" onClick={() => handleCancelOrder(order.id)} > Hủy đơn </button>)}
                                             </div>
@@ -267,12 +209,12 @@ function Orders() {
 
                     {/* Modal chi tiết đơn hàng */}
                     {selectedOrder && (
-                        <div className="order-modal-overlay" onClick={() => setSelectedOrder(null)} >
+                        <div className="order-modal-overlay" onClick={() => setSelectedOrderId(null)} >
                             <div className="order-modal" onClick={(e) => e.stopPropagation()} >
                                 <div className="order-modal-header">
                                     <h5 className="fw-bold mb-0">Chi tiết đơn hàng</h5>
 
-                                    <button className="order-modal-close" onClick={() => setSelectedOrder(null)} >
+                                    <button className="order-modal-close" onClick={() => setSelectedOrderId(null)} >
                                         ×
                                     </button>
                                 </div>
@@ -322,7 +264,7 @@ function Orders() {
 
                                 <div className="order-modal-footer"> {selectedOrder.status === "pending" && (  <button className="btn btn-outline-danger" onClick={() => handleCancelOrder(selectedOrder.id)} > Hủy đơn hàng </button>)}
 
-                                    <button className="btn btn-secondary" onClick={() => setSelectedOrder(null)} > Đóng </button>
+                                    <button className="btn btn-secondary" onClick={() => setSelectedOrderId(null)} > Đóng </button>
                                 </div>
                             </div>
                         </div>
