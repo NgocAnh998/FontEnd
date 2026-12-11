@@ -73,3 +73,26 @@ export const selectMyOrders = createSelector(
         );
     }
 );
+export const selectCategories = (state: RootState) => state.category;
+
+export const selectActiveCategories = createSelector(
+    [selectCategories],
+    (categories) => categories.filter((category) => category.status === "Active")
+);
+
+export const selectCategoriesWithCount = createSelector(
+    [selectCategories, selectProducts],
+    (categories, products) =>
+        categories.map((category) => ({
+            ...category,
+            productCount: products.filter(
+                (product) => product.category === category.name
+            ).length
+        }))
+);
+
+export const selectActiveCategoriesWithCount = createSelector(
+    [selectCategoriesWithCount],
+    (categories) => categories.filter((category) => category.status === "Active")
+);
+export const selectReviews = (state: RootState) => state.review;

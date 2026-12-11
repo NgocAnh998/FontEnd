@@ -176,12 +176,10 @@ function Profile() {
                                         </div>
 
                                         <div className="d-flex justify-content-end gap-2">
-                                            <button type="button" className="btn btn-light"
-                                                    onClick={() => { setFullName("Nguyễn Văn An"); setEmail("nguyenvanan@gmail.com"); setPhone("0912345678");setAvatar("https://placehold.co/150x150?text=Avatar");}}>Đặt lại
-                                            </button>
+                                            <button type="button" className="btn btn-light" onClick={resetProfile}>Đặt lại</button>
+
 
                                             <button type="submit" className="btn btn-success px-4" > Lưu thay đổi </button>
-                                            <button type="button" className="btn btn-light" onClick={resetProfile}>Đặt lại</button>
                                         </div>
                                     </form>
 

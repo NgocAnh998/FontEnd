@@ -3,6 +3,7 @@ import DataTable from 'datatables.net-react';
 import DT from 'datatables.net-dt';
 import 'datatables.net-dt/css/dataTables.dataTables.min.css';
 import 'datatables.net-buttons-dt';
+import { selectCategoriesWithCount } from '../../../store/selectors';
 import 'datatables.net-buttons-dt/css/buttons.dataTables.min.css';
 import { useAppSelector, useAppDispatch } from '../../../store/hooks';
 import { addCategory, updateCategory, deleteCategory, type Category } from '../../../store/slice/CategorySlice';
@@ -10,7 +11,7 @@ import { addCategory, updateCategory, deleteCategory, type Category } from '../.
 DataTable.use(DT);
 
 export default function AdminCategory() {
-    const rows = useAppSelector(state => state.category);
+    const rows = useAppSelector(selectCategoriesWithCount);
     const dispatch = useAppDispatch();
     const dialog = useRef<HTMLDialogElement>(null);
     const confirmDialog = useRef<HTMLDialogElement>(null);

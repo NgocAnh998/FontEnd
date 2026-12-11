@@ -4,6 +4,7 @@ import DT from 'datatables.net-dt';
 import 'datatables.net-dt/css/dataTables.dataTables.min.css';
 import 'datatables.net-buttons-dt';
 import 'datatables.net-buttons-dt/css/buttons.dataTables.min.css';
+import { selectCurrentUser } from "../../../store/selectors";
 
 import { useAppDispatch, useAppSelector } from '../../../store/hooks';
 import { addUser, updateUser, deleteUser } from '../../../store/slice/UsersSlice';
@@ -28,6 +29,7 @@ function renderDate(value: string, type: string) {
 }
 
 function AdminUser() {
+    const currentUser = useAppSelector(selectCurrentUser);
     const dispatch = useAppDispatch();
     const users = useAppSelector((state) => state.users);
     const dialogRef = useRef<HTMLDialogElement>(null);
@@ -98,12 +100,60 @@ function AdminUser() {
             totalSpent: selectedUser?.totalSpent ?? 0
         };
 
-        dispatch(action.mode === 'edit' ? updateUser(user) : addUser(user));
+        if (selectedUser && selectedUser.id === currentUser?.id) {
+            if (user.status === "locked") {
+                setError("Bạn không thể khóa tài khoản của chính mình.");
+                return;
+            }
+
+            if (user.role !== "admin") {
+                setError("Bạn không thể tự thay đổi quyền quản trị của mình.");
+                return;
+            }
+        }
+
+        const hasOtherAdmin = users.some(
+            (item) => item.id !== user.id &&
+                item.role === "admin" &&
+                item.status === "active"
+        );
+
+        if (
+            selectedUser?.role === "admin" &&
+            selectedUser.status === "active" &&
+            (user.status === "locked" || user.role !== "admin") &&
+            !hasOtherAdmin
+        ) {
+            setError("Hệ thống phải có ít nhất một Admin đang hoạt động.");
+            return;
+        }
+
+        dispatch(action.mode === "edit" ? updateUser(user) : addUser(user));
         closeDialog();
     }
 
     function handleDelete() {
-        if (action?.mode !== 'delete' || !selectedUser) return;
+        if (action?.mode !== "delete" || !selectedUser) return;
+
+        if (selectedUser.id === currentUser?.id) {
+            setError("Bạn không thể xóa tài khoản của chính mình.");
+            return;
+        }
+
+        const hasOtherAdmin = users.some(
+            (user) => user.id !== selectedUser.id &&
+                user.role === "admin" &&
+                user.status === "active"
+        );
+
+        if (
+            selectedUser.role === "admin" &&
+            selectedUser.status === "active" &&
+            !hasOtherAdmin
+        ) {
+            setError("Không thể xóa Admin cuối cùng đang hoạt động.");
+            return;
+        }
 
         dispatch(deleteUser(selectedUser.id));
         closeDialog();
@@ -201,6 +251,7 @@ function AdminUser() {
                         ) : action.mode === 'delete' ? (
                             <>
                                 <p>Bạn có chắc muốn xóa <strong>{selectedUser?.fullName}</strong>?</p>
+                                {error && <div className="alert alert-danger py-2">{error}</div>}
                                 <div className="d-flex justify-content-end gap-2">
                                     <button type="button" className="btn btn-secondary" onClick={closeDialog}>Hủy</button>
                                     <button type="button" className="btn btn-danger" onClick={handleDelete}>Xác nhận xóa</button>

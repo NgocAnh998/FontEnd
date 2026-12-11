@@ -1,15 +1,26 @@
 import { Link } from 'react-router-dom';
+
+import { useAppSelector } from '../../store/hooks';
+import { selectActiveCategoriesWithCount } from '../../store/selectors';
 import SectionHeading from './SectionHeading';
 
-const categories = [
-    { id: 1, name: 'Phụ kiện', icon: 'bi-handbag' },
-    { id: 2, name: 'Đồ chơi', icon: 'bi-emoji-smile' },
-    { id: 3, name: 'Đồ gốm', icon: 'bi-cup-hot' },
-    { id: 4, name: 'Trang sức', icon: 'bi-gem' },
-    { id: 5, name: 'Trang trí', icon: 'bi-flower1' }
-];
+const categoryIcons: Record<string, string> = {
+    'Phụ kiện': 'bi-handbag',
+    'Đồ chơi': 'bi-emoji-smile',
+    'Đồ gốm': 'bi-cup-hot',
+    'Trang sức': 'bi-gem',
+    'Trang trí': 'bi-flower1'
+};
+
+const defaultIcon = 'bi-tag';
 
 function CategorySection() {
+    const categories = useAppSelector(selectActiveCategoriesWithCount);
+
+    if (categories.length === 0) {
+        return null;
+    }
+
     return (
         <section className="home-section">
             <SectionHeading
@@ -21,14 +32,17 @@ function CategorySection() {
                 {categories.map((category) => (
                     <div className="col" key={category.id}>
                         <Link
-                            to={`/products?category=${category.name}`}
+                            to={`/categories/${encodeURIComponent(category.name)}`}
                             className="card category-item h-100 text-decoration-none"
                         >
                             <div className="category-icon">
-                                <i className={`bi ${category.icon}`}></i>
+                                <i className={`bi ${categoryIcons[category.name] ?? defaultIcon}`}></i>
                             </div>
 
-                            <h6 className="mb-0 fw-semibold">{category.name}</h6>
+                            <h6 className="mb-1 fw-semibold">{category.name}</h6>
+                            <small className="text-muted-custom">
+                                {category.productCount} sản phẩm
+                            </small>
                         </Link>
                     </div>
                 ))}

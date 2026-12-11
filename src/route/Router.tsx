@@ -11,8 +11,13 @@ import Register from "../components/Auth/Register";
 import LayoutAdmin from "./admin/LayoutAdmin.tsx";
 import DashboardAdmin from "../pages/admin/DashBoard.tsx";
 import Cart from "../components/Cart/Cart";
+import CategoryPage from "../components/Product/CategoryPage";
+import SearchResults from "../components/Product/SearchResults";
+import SalePage from "../components/Product/SalePage";
+import BestSellersPage from "../components/Product/BestSellersPage";
+import NewArrivalsPage from "../components/Product/NewArrivalsPage";
+import ComparePage from "../components/Product/ComparePage";
 import RequireAuth from "../components/Auth/RequireAuth";
-
 
 
 import ForgotPassword from "../components/Auth/ForgotPassword";
@@ -53,6 +58,12 @@ export const router = createBrowserRouter([
                 path: "products/:id",
                 element: <ProductDetail />
             },
+            { path: "categories/:name", element: <CategoryPage /> },
+            { path: "search", element: <SearchResults /> },
+            { path: "sale", element: <SalePage /> },
+            { path: "best-sellers", element: <BestSellersPage /> },
+            { path: "new-arrivals", element: <NewArrivalsPage /> },
+            { path: "compare", element: <ComparePage /> },
             {
                 path: "wishlist",
                 element: <Wishlist />
