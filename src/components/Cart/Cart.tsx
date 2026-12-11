@@ -1,7 +1,11 @@
 import { Link, useNavigate } from "react-router-dom";
 
 import { useAppDispatch, useAppSelector } from "../../store/hooks";
-import { selectCartItems, selectCartTotal } from "../../store/selectors";
+import {
+    selectCartItems,
+    selectCartTotal,
+    selectCurrentUser
+} from "../../store/selectors";
 import {
     clearCart,
     decreaseQuantity,
@@ -19,10 +23,28 @@ function Cart() {
 
     const items = useAppSelector(selectCartItems);
     const total = useAppSelector(selectCartTotal);
+    const currentUser = useAppSelector(selectCurrentUser);
 
     const handleCheckout = () => {
-        dispatch(placeOrder(items));
+        // Kiểm tra đăng nhập
+        if (!currentUser) {
+            dispatch(showToast("Vui lòng đăng nhập để đặt hàng!", "warning"));
+            navigate("/login");
+            return;
+        }
+
+        // Kiểm tra giỏ hàng
+        if (items.length === 0) {
+            dispatch(showToast("Giỏ hàng đang trống!", "warning"));
+            return;
+        }
+
+        // Tạo đơn hàng thuộc tài khoản hiện tại
+        dispatch(placeOrder(items, currentUser.id));
+
         dispatch(showToast("Đặt hàng thành công!"));
+
+        // Chuyển đến trang đơn hàng
         navigate("/profile/orders");
     };
 

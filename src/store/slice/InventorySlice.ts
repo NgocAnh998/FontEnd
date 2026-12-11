@@ -1,4 +1,5 @@
-import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import { createAsyncThunk, createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import { api } from "../api.ts";
 
 export interface Inventory {
     id: string;
@@ -11,21 +12,28 @@ export interface Inventory {
     status: string;
 }
 
-const initialState: Inventory[] = [{"id": "1", "product": "Handmade Beaded Bracelet", "sku": "HB-001", "category": "Handmade Jewelry", "quantity": 150, "minimum": 30, "location": "A1-01", "status": "In Stock"},
-    {"id": "2", "product": "Knitted Teddy Bear", "sku": "KT-002", "category": "Knitted Products", "quantity": 12, "minimum": 20, "location": "A1-02", "status": "Low Stock"},
-    {"id": "3", "product": "Handmade Scented Candle", "sku": "SC-003", "category": "Home Decoration", "quantity": 0, "minimum": 15, "location": "B1-01", "status": "Out of Stock"},
-    {"id": "4", "product": "Wooden Photo Frame", "sku": "WF-004", "category": "Home Decoration", "quantity": 65, "minimum": 20, "location": "B1-02", "status": "In Stock"}];
+export const fetchInventory = createAsyncThunk<Inventory[]>(
+    "inventory/fetchInventory",
+    async () => {
+        const response = await api.get<Inventory[]>("/inventory");
+        return response.data;
+    }
+);
 
 const slice = createSlice({
-    name: 'inventory',
-    initialState,
+    name: "inventory",
+    initialState: [] as Inventory[],
     reducers: {
         addInventory: (state, action: PayloadAction<Inventory>) => { state.push(action.payload); },
         updateInventory: (state, action: PayloadAction<Inventory>) => {
-            const index = state.findIndex(item => item.id === action.payload.id);
+            const index = state.findIndex((item) => item.id === action.payload.id);
             if (index >= 0) state[index] = action.payload;
         },
-        deleteInventory: (state, action: PayloadAction<string>) => state.filter(item => item.id !== action.payload)
+        deleteInventory: (state, action: PayloadAction<string>) =>
+            state.filter((item) => item.id !== action.payload)
+    },
+    extraReducers: (builder) => {
+        builder.addCase(fetchInventory.fulfilled, (_state, action) => action.payload);
     }
 });
 
