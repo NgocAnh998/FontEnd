@@ -1,42 +1,74 @@
-import { useState } from "react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
 import "./Addresses.css";
 import ProfileMenu from "../../components/Profile/ProfileMenu.tsx";
 
+import { useAppDispatch, useAppSelector } from "../../store/hooks";
+import {
+    addAddress,
+    updateAddress,
+    setDefaultAddress,
+    deleteAddress as removeAddress,
+    type Address,
+    type AddressForm
+} from "../../store/slice/AddressesSlice";
 
-const initialAddresses = [
-    { id: 1, fullName: "Nguyễn Văn An", phone: "0901234567", province: "TP. Hồ Chí Minh", district: "Thủ Đức", ward: "Linh Trung", detail: "123 Đường Võ Văn Ngân", type: "Nhà riêng", isDefault: true },
-    { id: 2, fullName: "Nguyễn Văn An", phone: "0901234567", province: "TP. Hồ Chí Minh", district: "Quận 1", ward: "Bến Nghé", detail: "45 Nguyễn Huệ", type: "Văn phòng", isDefault: false }
-];
-
-const emptyForm = { fullName: "", phone: "", province: "", district: "", ward: "", detail: "", type: "Nhà riêng", isDefault: false };
-
+const emptyForm: AddressForm = {
+    fullName: "",
+    phone: "",
+    province: "",
+    district: "",
+    ward: "",
+    detail: "",
+    type: "Nhà riêng",
+    isDefault: false
+};
 function Addresses() {
-    const [addresses, setAddresses] = useState(initialAddresses);
-    const [showForm, setShowForm] = useState(false);
-    const [editingId, setEditingId] = useState(null);
-    const [form, setForm] = useState(emptyForm);
+    const dispatch = useAppDispatch();
+    const addresses = useAppSelector((state) => state.addresses);
 
-    const handleChange = (e) => {
-        const { name, value, type, checked } = e.target;
-        setForm({ ...form, [name]: type === "checkbox" ? checked : value });
+    const [showForm, setShowForm] = useState(false);
+    const [editingId, setEditingId] = useState<number | null>(null);
+    const [form, setForm] = useState<AddressForm>(emptyForm);
+
+    const handleChange = (
+        e: ChangeEvent<HTMLInputElement | HTMLSelectElement>
+    ) => {
+        const target = e.target;
+
+        setForm((prev) => ({
+            ...prev,
+            [target.name]:
+                target.type === "checkbox"
+                    ? (target as HTMLInputElement).checked
+                    : target.value
+        } as AddressForm));
     };
 
     const openAddForm = () => {
-        setForm(emptyForm);
+        setForm({ ...emptyForm });
         setEditingId(null);
         setShowForm(true);
     };
 
-    const openEditForm = (address) => {
-        setForm({ ...address });
-        setEditingId(address.id);
+    const openEditForm = (address: Address) => {
+        const { id, ...addressForm } = address;
+
+        setForm(addressForm);
+        setEditingId(id);
         setShowForm(true);
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
 
-        if (!form.fullName.trim() || !form.phone.trim() || !form.province.trim() || !form.district.trim() || !form.ward.trim() || !form.detail.trim()) {
+        if (
+            !form.fullName.trim() ||
+            !form.phone.trim() ||
+            !form.province.trim() ||
+            !form.district.trim() ||
+            !form.ward.trim() ||
+            !form.detail.trim()
+        ) {
             alert("Vui lòng nhập đầy đủ thông tin địa chỉ");
             return;
         }
@@ -46,35 +78,61 @@ function Addresses() {
             return;
         }
 
-        if (editingId) {
-            setAddresses(addresses.map((address) => address.id === editingId ? { ...form, id: editingId } : address));
-        } else {
-            setAddresses([...addresses, { ...form, id: Date.now(), isDefault: addresses.length === 0 || form.isDefault }]);
-        }
+        if (editingId !== null) {
+            dispatch(updateAddress({
+                ...form,
+                id: editingId
+            }));
 
-        if (form.isDefault) {
-            setAddresses((prev) => prev.map((address) => address.id === (editingId || addresses[addresses.length - 1]?.id) ? address : { ...address, isDefault: false }));
+            if (form.isDefault) {
+                dispatch(setDefaultAddress(editingId));
+            }
+        } else {
+            const newId = Date.now();
+
+            const newAddress: Address = {
+                ...form,
+                id: newId,
+                isDefault: addresses.length === 0 || form.isDefault
+            };
+
+            dispatch(addAddress(newAddress));
+
+            if (newAddress.isDefault) {
+                dispatch(setDefaultAddress(newId));
+            }
         }
 
         setShowForm(false);
         setEditingId(null);
-        setForm(emptyForm);
+        setForm({ ...emptyForm });
     };
 
-    const setDefaultAddress = (id) => {
-        setAddresses(addresses.map((address) => ({ ...address, isDefault: address.id === id })));
+    const handleSetDefaultAddress = (id: number) => {
+        dispatch(setDefaultAddress(id));
     };
 
-    const deleteAddress = (id) => {
-        if (!window.confirm("Bạn có chắc muốn xóa địa chỉ này?")) return;
-
-        const updatedAddresses = addresses.filter((address) => address.id !== id);
-
-        if (addresses.find((address) => address.id === id)?.isDefault && updatedAddresses.length > 0) {
-            updatedAddresses[0].isDefault = true;
+    const handleDeleteAddress = (id: number) => {
+        if (!window.confirm("Bạn có chắc muốn xóa địa chỉ này?")) {
+            return;
         }
 
-        setAddresses(updatedAddresses);
+        const deletedAddress = addresses.find(
+            (address) => address.id === id
+        );
+
+        const remainingAddresses = addresses.filter(
+            (address) => address.id !== id
+        );
+
+        dispatch(removeAddress(id));
+
+        if (
+            deletedAddress?.isDefault &&
+            remainingAddresses.length > 0
+        ) {
+            dispatch(setDefaultAddress(remainingAddresses[0].id));
+        }
     };
 
     return (
@@ -104,8 +162,8 @@ function Addresses() {
                         {address.isDefault && <span className="address-default-badge">Địa chỉ mặc định</span>}
                         <div className="address-actions">
                             <button className="btn btn-outline-dark btn-sm" onClick={() => openEditForm(address)}>Chỉnh sửa</button>
-                            <button className="btn btn-outline-danger btn-sm" onClick={() => deleteAddress(address.id)}>Xóa</button>
-                            {!address.isDefault && <button className="btn btn-outline-secondary btn-sm" onClick={() => setDefaultAddress(address.id)}>Đặt mặc định</button>}
+                            <button className="btn btn-outline-danger btn-sm" onClick={() => handleDeleteAddress(address.id)}>Xóa</button>
+                            {!address.isDefault && <button className="btn btn-outline-secondary btn-sm" onClick={() => handleSetDefaultAddress(address.id)}>Đặt mặc định</button>}
                         </div>
                     </div>
                 ))}
