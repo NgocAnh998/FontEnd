@@ -92,6 +92,469 @@
         "Len lông cừu tổng hợp"
       ],
       "inStock": true
+    },
+    {
+      "id": "p7",
+      "name": "Túi Xách Len Móc Màu Kem",
+      "category": "Phụ kiện",
+      "price": 275000,
+      "image": "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=500&auto=format&fit=crop&q=60",
+      "rating": 4.2,
+      "soldCount": 0,
+      "description": "Túi len màu kem có lót vải và túi nhỏ bên trong.",
+      "materials": [
+        "Sợi cotton",
+        "Khóa nam châm da"
+      ],
+      "inStock": true
+    },
+    {
+      "id": "p8",
+      "name": "Túi Đeo Chéo Len Xanh Rêu",
+      "category": "Phụ kiện",
+      "price": 245000,
+      "image": "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=500&auto=format&fit=crop&q=60",
+      "rating": 4.3,
+      "soldCount": 17,
+      "description": "Túi đeo chéo nhỏ có quai điều chỉnh và khóa nam châm.",
+      "materials": [
+        "Sợi cotton",
+        "Khóa nam châm da"
+      ],
+      "inStock": true,
+      "originalPrice": 275000
+    },
+    {
+      "id": "p9",
+      "name": "Túi Tote Len Sọc Nâu",
+      "category": "Phụ kiện",
+      "price": 310000,
+      "image": "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=500&auto=format&fit=crop&q=60",
+      "rating": 4.4,
+      "soldCount": 34,
+      "description": "Túi tote sọc nâu có đáy dệt dày để đựng sách.",
+      "materials": [
+        "Sợi cotton",
+        "Khóa nam châm da"
+      ],
+      "inStock": true
+    },
+    {
+      "id": "p10",
+      "name": "Khăn Len Gân Màu Be",
+      "category": "Phụ kiện",
+      "price": 195000,
+      "image": "https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=500&auto=format&fit=crop&q=60",
+      "rating": 4.5,
+      "soldCount": 51,
+      "description": "Khăn len gân màu be có tua ngắn ở hai đầu.",
+      "materials": [
+        "Len lông cừu tổng hợp"
+      ],
+      "inStock": true
+    },
+    {
+      "id": "p11",
+      "name": "Khăn Len Xanh Navy",
+      "category": "Phụ kiện",
+      "price": 225000,
+      "image": "https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=500&auto=format&fit=crop&q=60",
+      "rating": 4.6,
+      "soldCount": 68,
+      "description": "Khăn quàng bản vừa, đan sọc nổi màu xanh navy.",
+      "materials": [
+        "Len lông cừu tổng hợp"
+      ],
+      "inStock": false,
+      "originalPrice": 255000
+    },
+    {
+      "id": "p12",
+      "name": "Khăn Len Hồng Đất",
+      "category": "Phụ kiện",
+      "price": 240000,
+      "image": "https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=500&auto=format&fit=crop&q=60",
+      "rating": 4.7,
+      "soldCount": 85,
+      "description": "Khăn màu hồng đất, dệt mềm để quàng nhiều vòng.",
+      "materials": [
+        "Len lông cừu tổng hợp"
+      ],
+      "inStock": true
+    },
+    {
+      "id": "p13",
+      "name": "Móc Khóa Gấu Len Màu Kem",
+      "category": "Đồ chơi",
+      "price": 99000,
+      "image": "https://images.unsplash.com/photo-1563089145-599997674d42?w=500&auto=format&fit=crop&q=60",
+      "rating": 4.8,
+      "soldCount": 102,
+      "description": "Gấu len nhỏ màu kem kèm vòng treo balô.",
+      "materials": [
+        "LenMilk Cotton",
+        "Bông gòn bi"
+      ],
+      "inStock": true
+    },
+    {
+      "id": "p14",
+      "name": "Móc Khóa Gấu Len Màu Nâu",
+      "category": "Đồ chơi",
+      "price": 109000,
+      "image": "https://images.unsplash.com/photo-1563089145-599997674d42?w=500&auto=format&fit=crop&q=60",
+      "rating": 4.9,
+      "soldCount": 7,
+      "description": "Gấu len màu nâu có nơ vải ở cổ.",
+      "materials": [
+        "LenMilk Cotton",
+        "Bông gòn bi"
+      ],
+      "inStock": true,
+      "originalPrice": 139000
+    },
+    {
+      "id": "p15",
+      "name": "Gấu Len Mini Áo Xanh",
+      "category": "Đồ chơi",
+      "price": 145000,
+      "image": "https://images.unsplash.com/photo-1563089145-599997674d42?w=500&auto=format&fit=crop&q=60",
+      "rating": 5,
+      "soldCount": 24,
+      "description": "Gấu bông len bỏ túi có áo xanh tháo rời.",
+      "materials": [
+        "LenMilk Cotton",
+        "Bông gòn bi"
+      ],
+      "inStock": true
+    },
+    {
+      "id": "p16",
+      "name": "Gấu Len Mini Áo Vàng",
+      "category": "Đồ chơi",
+      "price": 149000,
+      "image": "https://images.unsplash.com/photo-1563089145-599997674d42?w=500&auto=format&fit=crop&q=60",
+      "rating": 4.2,
+      "soldCount": 41,
+      "description": "Gấu len màu mật ong mặc áo vàng mù tạt.",
+      "materials": [
+        "LenMilk Cotton",
+        "Bông gòn bi"
+      ],
+      "inStock": true
+    },
+    {
+      "id": "p17",
+      "name": "Gấu Len Cặp Đôi",
+      "category": "Đồ chơi",
+      "price": 250000,
+      "image": "https://images.unsplash.com/photo-1563089145-599997674d42?w=500&auto=format&fit=crop&q=60",
+      "rating": 4.3,
+      "soldCount": 58,
+      "description": "Bộ hai gấu len cỡ nhỏ, gói chung trong hộp quà.",
+      "materials": [
+        "LenMilk Cotton",
+        "Bông gòn bi"
+      ],
+      "inStock": true,
+      "originalPrice": 280000
+    },
+    {
+      "id": "p18",
+      "name": "Gấu Len Ôm Tim",
+      "category": "Đồ chơi",
+      "price": 185000,
+      "image": "https://images.unsplash.com/photo-1563089145-599997674d42?w=500&auto=format&fit=crop&q=60",
+      "rating": 4.4,
+      "soldCount": 75,
+      "description": "Gấu len ôm trái tim đỏ, cao khoảng 12 cm.",
+      "materials": [
+        "LenMilk Cotton",
+        "Bông gòn bi"
+      ],
+      "inStock": false
+    },
+    {
+      "id": "p19",
+      "name": "Cốc Gốm Hoa Cúc",
+      "category": "Đồ gốm",
+      "price": 195000,
+      "image": "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=500&auto=format&fit=crop&q=60",
+      "rating": 4.5,
+      "soldCount": 92,
+      "description": "Cốc gốm men ngà, vẽ hoa cúc vàng bằng tay.",
+      "materials": [
+        "Đất sét trắng",
+        "Men gốm tự nhiên"
+      ],
+      "inStock": true
+    },
+    {
+      "id": "p20",
+      "name": "Cốc Gốm Men Xanh Rêu",
+      "category": "Đồ gốm",
+      "price": 215000,
+      "image": "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=500&auto=format&fit=crop&q=60",
+      "rating": 4.6,
+      "soldCount": 109,
+      "description": "Cốc quai tròn phủ men xanh rêu loang.",
+      "materials": [
+        "Đất sét trắng",
+        "Men gốm tự nhiên"
+      ],
+      "inStock": true,
+      "originalPrice": 245000
+    },
+    {
+      "id": "p21",
+      "name": "Cốc Gốm Men Kem Chấm Nâu",
+      "category": "Đồ gốm",
+      "price": 205000,
+      "image": "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=500&auto=format&fit=crop&q=60",
+      "rating": 4.7,
+      "soldCount": 14,
+      "description": "Cốc gốm men kem có chấm nâu và vành mỏng.",
+      "materials": [
+        "Đất sét trắng",
+        "Men gốm tự nhiên"
+      ],
+      "inStock": true
+    },
+    {
+      "id": "p22",
+      "name": "Cốc Gốm Hoa Oải Hương",
+      "category": "Đồ gốm",
+      "price": 235000,
+      "image": "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=500&auto=format&fit=crop&q=60",
+      "rating": 4.8,
+      "soldCount": 31,
+      "description": "Cốc gốm dáng cao với cành oải hương vẽ tay.",
+      "materials": [
+        "Đất sét trắng",
+        "Men gốm tự nhiên"
+      ],
+      "inStock": true
+    },
+    {
+      "id": "p23",
+      "name": "Cặp Cốc Gốm Vẽ Lá",
+      "category": "Đồ gốm",
+      "price": 390000,
+      "image": "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=500&auto=format&fit=crop&q=60",
+      "rating": 4.9,
+      "soldCount": 48,
+      "description": "Hai cốc gốm họa tiết lá, đóng gói riêng chống va đập.",
+      "materials": [
+        "Đất sét trắng",
+        "Men gốm tự nhiên"
+      ],
+      "inStock": true,
+      "originalPrice": 420000
+    },
+    {
+      "id": "p24",
+      "name": "Cốc Gốm Men Trắng Dập Hoa",
+      "category": "Đồ gốm",
+      "price": 245000,
+      "image": "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=500&auto=format&fit=crop&q=60",
+      "rating": 5,
+      "soldCount": 65,
+      "description": "Cốc men trắng có họa tiết hoa dập tay nổi nhẹ.",
+      "materials": [
+        "Đất sét trắng",
+        "Men gốm tự nhiên"
+      ],
+      "inStock": true
+    },
+    {
+      "id": "p25",
+      "name": "Vòng Tay Macrame Đá Mắt Hổ",
+      "category": "Trang sức",
+      "price": 115000,
+      "image": "https://images.unsplash.com/photo-1611591475754-d87214736f1b?w=500&auto=format&fit=crop&q=60",
+      "rating": 4.2,
+      "soldCount": 82,
+      "description": "Vòng tay dây nâu với một viên đá mắt hổ và nút trượt.",
+      "materials": [
+        "Dây sáp",
+        "Đá thạch anh"
+      ],
+      "inStock": false
+    },
+    {
+      "id": "p26",
+      "name": "Vòng Tay Macrame Đá Thạch Anh Hồng",
+      "category": "Trang sức",
+      "price": 129000,
+      "image": "https://images.unsplash.com/photo-1611591475754-d87214736f1b?w=500&auto=format&fit=crop&q=60",
+      "rating": 4.3,
+      "soldCount": 99,
+      "description": "Vòng dây sáp hồng nhạt đính đá thạch anh hồng.",
+      "materials": [
+        "Dây sáp",
+        "Đá thạch anh"
+      ],
+      "inStock": true,
+      "originalPrice": 159000
+    },
+    {
+      "id": "p27",
+      "name": "Vòng Tay Macrame Hạt Gỗ",
+      "category": "Trang sức",
+      "price": 79000,
+      "image": "https://images.unsplash.com/photo-1611591475754-d87214736f1b?w=500&auto=format&fit=crop&q=60",
+      "rating": 4.4,
+      "soldCount": 4,
+      "description": "Vòng đan dây sáp kèm hạt gỗ tròn đánh nhẵn.",
+      "materials": [
+        "Dây sáp",
+        "Đá thạch anh"
+      ],
+      "inStock": true
+    },
+    {
+      "id": "p28",
+      "name": "Vòng Tay Macrame Đá Xanh",
+      "category": "Trang sức",
+      "price": 135000,
+      "image": "https://images.unsplash.com/photo-1611591475754-d87214736f1b?w=500&auto=format&fit=crop&q=60",
+      "rating": 4.5,
+      "soldCount": 21,
+      "description": "Vòng đan dây xanh đậm kết hợp hạt đá xanh chính giữa.",
+      "materials": [
+        "Dây sáp",
+        "Đá thạch anh"
+      ],
+      "inStock": true
+    },
+    {
+      "id": "p29",
+      "name": "Vòng Tay Macrame Đôi",
+      "category": "Trang sức",
+      "price": 185000,
+      "image": "https://images.unsplash.com/photo-1611591475754-d87214736f1b?w=500&auto=format&fit=crop&q=60",
+      "rating": 4.6,
+      "soldCount": 38,
+      "description": "Bộ hai vòng tay dây đen và nâu với nút điều chỉnh.",
+      "materials": [
+        "Dây sáp",
+        "Đá thạch anh"
+      ],
+      "inStock": true,
+      "originalPrice": 215000
+    },
+    {
+      "id": "p30",
+      "name": "Vòng Tay Macrame Đá Mặt Trăng",
+      "category": "Trang sức",
+      "price": 149000,
+      "image": "https://images.unsplash.com/photo-1611591475754-d87214736f1b?w=500&auto=format&fit=crop&q=60",
+      "rating": 4.7,
+      "soldCount": 55,
+      "description": "Vòng dây sáp màu kem có hạt đá ánh trắng.",
+      "materials": [
+        "Dây sáp",
+        "Đá thạch anh"
+      ],
+      "inStock": true
+    },
+    {
+      "id": "p31",
+      "name": "Nến Thơm Sả Chanh",
+      "category": "Trang trí",
+      "price": 165000,
+      "image": "https://images.unsplash.com/photo-1603006905003-be475563bc59?w=500&auto=format&fit=crop&q=60",
+      "rating": 4.8,
+      "soldCount": 72,
+      "description": "Nến sáp đậu nành hương sả chanh, đóng hũ có nắp.",
+      "materials": [
+        "Sáp đậu nành",
+        "Tinh dầu thiên nhiên",
+        "Bấc gỗ"
+      ],
+      "inStock": true
+    },
+    {
+      "id": "p32",
+      "name": "Nến Thơm Trà Trắng",
+      "category": "Trang trí",
+      "price": 185000,
+      "image": "https://images.unsplash.com/photo-1603006905003-be475563bc59?w=500&auto=format&fit=crop&q=60",
+      "rating": 4.9,
+      "soldCount": 89,
+      "description": "Nến hương trà trắng dịu, dùng bấc gỗ.",
+      "materials": [
+        "Sáp đậu nành",
+        "Tinh dầu thiên nhiên",
+        "Bấc gỗ"
+      ],
+      "inStock": false,
+      "originalPrice": 215000
+    },
+    {
+      "id": "p33",
+      "name": "Nến Thơm Vani Quế",
+      "category": "Trang trí",
+      "price": 175000,
+      "image": "https://images.unsplash.com/photo-1603006905003-be475563bc59?w=500&auto=format&fit=crop&q=60",
+      "rating": 5,
+      "soldCount": 106,
+      "description": "Nến mùi vani và quế, đổ tay trong hũ thủy tinh.",
+      "materials": [
+        "Sáp đậu nành",
+        "Tinh dầu thiên nhiên",
+        "Bấc gỗ"
+      ],
+      "inStock": true
+    },
+    {
+      "id": "p34",
+      "name": "Nến Thơm Oải Hương",
+      "category": "Trang trí",
+      "price": 189000,
+      "image": "https://images.unsplash.com/photo-1603006905003-be475563bc59?w=500&auto=format&fit=crop&q=60",
+      "rating": 4.2,
+      "soldCount": 11,
+      "description": "Nến thủ công hương oải hương, phù hợp góc đọc sách.",
+      "materials": [
+        "Sáp đậu nành",
+        "Tinh dầu thiên nhiên",
+        "Bấc gỗ"
+      ],
+      "inStock": true
+    },
+    {
+      "id": "p35",
+      "name": "Nến Thơm Gỗ Tuyết Tùng",
+      "category": "Trang trí",
+      "price": 219000,
+      "image": "https://images.unsplash.com/photo-1603006905003-be475563bc59?w=500&auto=format&fit=crop&q=60",
+      "rating": 4.3,
+      "soldCount": 28,
+      "description": "Nến sáp thực vật có mùi gỗ ấm và khô.",
+      "materials": [
+        "Sáp đậu nành",
+        "Tinh dầu thiên nhiên",
+        "Bấc gỗ"
+      ],
+      "inStock": true,
+      "originalPrice": 249000
+    },
+    {
+      "id": "p36",
+      "name": "Bộ Hai Nến Thơm Mini",
+      "category": "Trang trí",
+      "price": 279000,
+      "image": "https://images.unsplash.com/photo-1603006905003-be475563bc59?w=500&auto=format&fit=crop&q=60",
+      "rating": 4.4,
+      "soldCount": 45,
+      "description": "Hai hũ nến nhỏ hương trà trắng và vani, đóng hộp quà.",
+      "materials": [
+        "Sáp đậu nành",
+        "Tinh dầu thiên nhiên",
+        "Bấc gỗ"
+      ],
+      "inStock": true
     }
   ],
   "categories": [
@@ -99,7 +562,7 @@
       "id": "CAT001",
       "name": "Phụ kiện",
       "description": "Túi xách, khăn choàng và phụ kiện thủ công.",
-      "productCount": 2,
+      "productCount": 8,
       "created": "2026-01-10",
       "status": "Active"
     },
@@ -107,7 +570,7 @@
       "id": "CAT002",
       "name": "Đồ chơi",
       "description": "Gấu bông len và đồ chơi handmade.",
-      "productCount": 1,
+      "productCount": 7,
       "created": "2026-02-15",
       "status": "Active"
     },
@@ -115,7 +578,7 @@
       "id": "CAT003",
       "name": "Đồ gốm",
       "description": "Cốc, bát và bình gốm làm thủ công.",
-      "productCount": 1,
+      "productCount": 7,
       "created": "2026-03-20",
       "status": "Active"
     },
@@ -123,7 +586,7 @@
       "id": "CAT004",
       "name": "Trang sức",
       "description": "Vòng tay, dây chuyền và trang sức handmade.",
-      "productCount": 1,
+      "productCount": 7,
       "created": "2026-04-05",
       "status": "Active"
     },
@@ -131,7 +594,7 @@
       "id": "CAT005",
       "name": "Trang trí",
       "description": "Nến thơm, khung ảnh và đồ trang trí nhà cửa.",
-      "productCount": 1,
+      "productCount": 7,
       "created": "2026-05-12",
       "status": "Active"
     }
@@ -175,6 +638,306 @@
       "quantity": 65,
       "minimum": 20,
       "location": "B1-02",
+      "status": "In Stock"
+    },
+    {
+      "id": "5",
+      "product": "Túi Xách Len Móc Màu Kem",
+      "sku": "HM-007",
+      "category": "Phụ kiện",
+      "quantity": 6,
+      "minimum": 15,
+      "location": "A2-01",
+      "status": "Low Stock"
+    },
+    {
+      "id": "6",
+      "product": "Túi Đeo Chéo Len Xanh Rêu",
+      "sku": "HM-008",
+      "category": "Phụ kiện",
+      "quantity": 29,
+      "minimum": 15,
+      "location": "B2-01",
+      "status": "In Stock"
+    },
+    {
+      "id": "7",
+      "product": "Túi Tote Len Sọc Nâu",
+      "sku": "HM-009",
+      "category": "Phụ kiện",
+      "quantity": 36,
+      "minimum": 15,
+      "location": "C1-01",
+      "status": "In Stock"
+    },
+    {
+      "id": "8",
+      "product": "Khăn Len Gân Màu Be",
+      "sku": "HM-010",
+      "category": "Phụ kiện",
+      "quantity": 43,
+      "minimum": 15,
+      "location": "C2-01",
+      "status": "In Stock"
+    },
+    {
+      "id": "9",
+      "product": "Khăn Len Xanh Navy",
+      "sku": "HM-011",
+      "category": "Phụ kiện",
+      "quantity": 0,
+      "minimum": 15,
+      "location": "D1-01",
+      "status": "Out of Stock"
+    },
+    {
+      "id": "10",
+      "product": "Khăn Len Hồng Đất",
+      "sku": "HM-012",
+      "category": "Phụ kiện",
+      "quantity": 57,
+      "minimum": 15,
+      "location": "A2-02",
+      "status": "In Stock"
+    },
+    {
+      "id": "11",
+      "product": "Móc Khóa Gấu Len Màu Kem",
+      "sku": "HM-013",
+      "category": "Đồ chơi",
+      "quantity": 64,
+      "minimum": 15,
+      "location": "B2-02",
+      "status": "In Stock"
+    },
+    {
+      "id": "12",
+      "product": "Móc Khóa Gấu Len Màu Nâu",
+      "sku": "HM-014",
+      "category": "Đồ chơi",
+      "quantity": 71,
+      "minimum": 15,
+      "location": "C1-02",
+      "status": "In Stock"
+    },
+    {
+      "id": "13",
+      "product": "Gấu Len Mini Áo Xanh",
+      "sku": "HM-015",
+      "category": "Đồ chơi",
+      "quantity": 6,
+      "minimum": 15,
+      "location": "C2-02",
+      "status": "Low Stock"
+    },
+    {
+      "id": "14",
+      "product": "Gấu Len Mini Áo Vàng",
+      "sku": "HM-016",
+      "category": "Đồ chơi",
+      "quantity": 27,
+      "minimum": 15,
+      "location": "D1-02",
+      "status": "In Stock"
+    },
+    {
+      "id": "15",
+      "product": "Gấu Len Cặp Đôi",
+      "sku": "HM-017",
+      "category": "Đồ chơi",
+      "quantity": 34,
+      "minimum": 15,
+      "location": "A2-03",
+      "status": "In Stock"
+    },
+    {
+      "id": "16",
+      "product": "Gấu Len Ôm Tim",
+      "sku": "HM-018",
+      "category": "Đồ chơi",
+      "quantity": 0,
+      "minimum": 15,
+      "location": "B2-03",
+      "status": "Out of Stock"
+    },
+    {
+      "id": "17",
+      "product": "Cốc Gốm Hoa Cúc",
+      "sku": "HM-019",
+      "category": "Đồ gốm",
+      "quantity": 6,
+      "minimum": 15,
+      "location": "C1-03",
+      "status": "Low Stock"
+    },
+    {
+      "id": "18",
+      "product": "Cốc Gốm Men Xanh Rêu",
+      "sku": "HM-020",
+      "category": "Đồ gốm",
+      "quantity": 55,
+      "minimum": 15,
+      "location": "C2-03",
+      "status": "In Stock"
+    },
+    {
+      "id": "19",
+      "product": "Cốc Gốm Men Kem Chấm Nâu",
+      "sku": "HM-021",
+      "category": "Đồ gốm",
+      "quantity": 62,
+      "minimum": 15,
+      "location": "D1-03",
+      "status": "In Stock"
+    },
+    {
+      "id": "20",
+      "product": "Cốc Gốm Hoa Oải Hương",
+      "sku": "HM-022",
+      "category": "Đồ gốm",
+      "quantity": 69,
+      "minimum": 15,
+      "location": "A2-04",
+      "status": "In Stock"
+    },
+    {
+      "id": "21",
+      "product": "Cặp Cốc Gốm Vẽ Lá",
+      "sku": "HM-023",
+      "category": "Đồ gốm",
+      "quantity": 6,
+      "minimum": 15,
+      "location": "B2-04",
+      "status": "Low Stock"
+    },
+    {
+      "id": "22",
+      "product": "Cốc Gốm Men Trắng Dập Hoa",
+      "sku": "HM-024",
+      "category": "Đồ gốm",
+      "quantity": 25,
+      "minimum": 15,
+      "location": "C1-04",
+      "status": "In Stock"
+    },
+    {
+      "id": "23",
+      "product": "Vòng Tay Macrame Đá Mắt Hổ",
+      "sku": "HM-025",
+      "category": "Trang sức",
+      "quantity": 0,
+      "minimum": 15,
+      "location": "C2-04",
+      "status": "Out of Stock"
+    },
+    {
+      "id": "24",
+      "product": "Vòng Tay Macrame Đá Thạch Anh Hồng",
+      "sku": "HM-026",
+      "category": "Trang sức",
+      "quantity": 39,
+      "minimum": 15,
+      "location": "D1-04",
+      "status": "In Stock"
+    },
+    {
+      "id": "25",
+      "product": "Vòng Tay Macrame Hạt Gỗ",
+      "sku": "HM-027",
+      "category": "Trang sức",
+      "quantity": 6,
+      "minimum": 15,
+      "location": "A2-05",
+      "status": "Low Stock"
+    },
+    {
+      "id": "26",
+      "product": "Vòng Tay Macrame Đá Xanh",
+      "sku": "HM-028",
+      "category": "Trang sức",
+      "quantity": 53,
+      "minimum": 15,
+      "location": "B2-05",
+      "status": "In Stock"
+    },
+    {
+      "id": "27",
+      "product": "Vòng Tay Macrame Đôi",
+      "sku": "HM-029",
+      "category": "Trang sức",
+      "quantity": 60,
+      "minimum": 15,
+      "location": "C1-05",
+      "status": "In Stock"
+    },
+    {
+      "id": "28",
+      "product": "Vòng Tay Macrame Đá Mặt Trăng",
+      "sku": "HM-030",
+      "category": "Trang sức",
+      "quantity": 67,
+      "minimum": 15,
+      "location": "C2-05",
+      "status": "In Stock"
+    },
+    {
+      "id": "29",
+      "product": "Nến Thơm Sả Chanh",
+      "sku": "HM-031",
+      "category": "Trang trí",
+      "quantity": 6,
+      "minimum": 15,
+      "location": "D1-05",
+      "status": "Low Stock"
+    },
+    {
+      "id": "30",
+      "product": "Nến Thơm Trà Trắng",
+      "sku": "HM-032",
+      "category": "Trang trí",
+      "quantity": 0,
+      "minimum": 15,
+      "location": "A2-06",
+      "status": "Out of Stock"
+    },
+    {
+      "id": "31",
+      "product": "Nến Thơm Vani Quế",
+      "sku": "HM-033",
+      "category": "Trang trí",
+      "quantity": 30,
+      "minimum": 15,
+      "location": "B2-06",
+      "status": "In Stock"
+    },
+    {
+      "id": "32",
+      "product": "Nến Thơm Oải Hương",
+      "sku": "HM-034",
+      "category": "Trang trí",
+      "quantity": 37,
+      "minimum": 15,
+      "location": "C1-06",
+      "status": "In Stock"
+    },
+    {
+      "id": "33",
+      "product": "Nến Thơm Gỗ Tuyết Tùng",
+      "sku": "HM-035",
+      "category": "Trang trí",
+      "quantity": 6,
+      "minimum": 15,
+      "location": "C2-06",
+      "status": "Low Stock"
+    },
+    {
+      "id": "34",
+      "product": "Bộ Hai Nến Thơm Mini",
+      "sku": "HM-036",
+      "category": "Trang trí",
+      "quantity": 51,
+      "minimum": 15,
+      "location": "D1-06",
       "status": "In Stock"
     }
   ],
@@ -238,6 +1001,156 @@
       "lastLogin": "2026-11-21",
       "verified": true,
       "status": "active"
+    },
+    {
+      "id": "5",
+      "fullName": "Trần Minh Khôi",
+      "email": "minh.khoi@example.com",
+      "phone": "0900000021",
+      "gender": "male",
+      "address": "TP. Hồ Chí Minh",
+      "role": "customer",
+      "orderCount": 3,
+      "totalSpent": 0,
+      "registeredAt": "2026-10-05",
+      "lastLogin": "2026-12-01",
+      "verified": true,
+      "status": "active"
+    },
+    {
+      "id": "6",
+      "fullName": "Nguyễn Ngọc Mai",
+      "email": "ngoc.mai@example.com",
+      "phone": "0900000022",
+      "gender": "female",
+      "address": "Đà Nẵng",
+      "role": "customer",
+      "orderCount": 3,
+      "totalSpent": 0,
+      "registeredAt": "2026-10-06",
+      "lastLogin": "2026-12-02",
+      "verified": true,
+      "status": "active"
+    },
+    {
+      "id": "7",
+      "fullName": "Lê Thanh Huyền",
+      "email": "thanh.huyen@example.com",
+      "phone": "0900000023",
+      "gender": "female",
+      "address": "Huế",
+      "role": "customer",
+      "orderCount": 3,
+      "totalSpent": 455000,
+      "registeredAt": "2026-10-07",
+      "lastLogin": "2026-12-03",
+      "verified": true,
+      "status": "active"
+    },
+    {
+      "id": "8",
+      "fullName": "Phạm Gia Bảo",
+      "email": "gia.bao@example.com",
+      "phone": "0900000024",
+      "gender": "male",
+      "address": "Cần Thơ",
+      "role": "customer",
+      "orderCount": 3,
+      "totalSpent": 297000,
+      "registeredAt": "2026-10-08",
+      "lastLogin": "2026-12-04",
+      "verified": true,
+      "status": "active"
+    },
+    {
+      "id": "9",
+      "fullName": "Võ Thùy Linh",
+      "email": "thuy.linh@example.com",
+      "phone": "0900000025",
+      "gender": "female",
+      "address": "Hà Nội",
+      "role": "customer",
+      "orderCount": 3,
+      "totalSpent": 0,
+      "registeredAt": "2026-10-09",
+      "lastLogin": "2026-12-05",
+      "verified": true,
+      "status": "active"
+    },
+    {
+      "id": "10",
+      "fullName": "Đặng Hoàng Nam",
+      "email": "hoang.nam@example.com",
+      "phone": "0900000026",
+      "gender": "male",
+      "address": "Hải Phòng",
+      "role": "customer",
+      "orderCount": 3,
+      "totalSpent": 447000,
+      "registeredAt": "2026-10-10",
+      "lastLogin": "2026-12-06",
+      "verified": true,
+      "status": "active"
+    },
+    {
+      "id": "11",
+      "fullName": "Bùi Kim Anh",
+      "email": "kim.anh@example.com",
+      "phone": "0900000027",
+      "gender": "female",
+      "address": "Đồng Nai",
+      "role": "customer",
+      "orderCount": 3,
+      "totalSpent": 0,
+      "registeredAt": "2026-10-11",
+      "lastLogin": "2026-12-07",
+      "verified": true,
+      "status": "active"
+    },
+    {
+      "id": "12",
+      "fullName": "Hồ Hải Yến",
+      "email": "hai.yen@example.com",
+      "phone": "0900000028",
+      "gender": "female",
+      "address": "Khánh Hòa",
+      "role": "customer",
+      "orderCount": 3,
+      "totalSpent": 750000,
+      "registeredAt": "2026-10-12",
+      "lastLogin": "2026-12-08",
+      "verified": true,
+      "status": "active"
+    },
+    {
+      "id": "13",
+      "fullName": "Đỗ Nhật Minh",
+      "email": "nhat.minh@example.com",
+      "phone": "0900000029",
+      "gender": "male",
+      "address": "Bình Thuận",
+      "role": "customer",
+      "orderCount": 3,
+      "totalSpent": 390000,
+      "registeredAt": "2026-10-13",
+      "lastLogin": "2026-12-09",
+      "verified": false,
+      "status": "active"
+    },
+    {
+      "id": "14",
+      "fullName": "Vũ Tú Anh",
+      "email": "tu.anh@example.com",
+      "phone": "0900000030",
+      "gender": "other",
+      "address": "Quảng Ninh",
+      "role": "customer",
+      "orderCount": 3,
+      "totalSpent": 1393000,
+      "registeredAt": "2026-10-14",
+      "lastLogin": "2026-12-10",
+      "verified": false,
+      "status": "locked"
     }
   ],
   "payments": [
@@ -278,6 +1191,406 @@
       "method": "Bank Transfer",
       "amount": 180000,
       "date": "2026-11-23",
+      "status": "Failed",
+      "refund": "None"
+    },
+    {
+      "id": "TXN101",
+      "orderId": "HD202611101",
+      "customer": "Tran Thi Binh",
+      "method": "Bank Transfer",
+      "amount": 420000,
+      "date": "2026-11-03",
+      "status": "Paid",
+      "refund": "None"
+    },
+    {
+      "id": "TXN102",
+      "orderId": "HD202611102",
+      "customer": "Trần Minh Khôi",
+      "method": "E-wallet",
+      "amount": 490000,
+      "date": "2026-11-04",
+      "status": "Paid",
+      "refund": "None"
+    },
+    {
+      "id": "TXN103",
+      "orderId": "HD202611103",
+      "customer": "Tran Thi Binh",
+      "method": "Cash on Delivery",
+      "amount": 930000,
+      "date": "2026-11-05",
+      "status": "Pending",
+      "refund": "None"
+    },
+    {
+      "id": "TXN104",
+      "orderId": "HD202611104",
+      "customer": "Nguyễn Ngọc Mai",
+      "method": "Bank Transfer",
+      "amount": 390000,
+      "date": "2026-11-06",
+      "status": "Pending",
+      "refund": "None"
+    },
+    {
+      "id": "TXN105",
+      "orderId": "HD202611105",
+      "customer": "Lê Thanh Huyền",
+      "method": "Bank Transfer",
+      "amount": 480000,
+      "date": "2026-11-07",
+      "status": "Paid",
+      "refund": "Requested"
+    },
+    {
+      "id": "TXN106",
+      "orderId": "HD202611106",
+      "customer": "Phạm Gia Bảo",
+      "method": "Cash on Delivery",
+      "amount": 297000,
+      "date": "2026-11-08",
+      "status": "Paid",
+      "refund": "None"
+    },
+    {
+      "id": "TXN107",
+      "orderId": "HD202611107",
+      "customer": "Võ Thùy Linh",
+      "method": "Bank Transfer",
+      "amount": 344000,
+      "date": "2026-11-09",
+      "status": "Paid",
+      "refund": "None"
+    },
+    {
+      "id": "TXN108",
+      "orderId": "HD202611108",
+      "customer": "Đặng Hoàng Nam",
+      "method": "E-wallet",
+      "amount": 290000,
+      "date": "2026-11-10",
+      "status": "Pending",
+      "refund": "None"
+    },
+    {
+      "id": "TXN109",
+      "orderId": "HD202611109",
+      "customer": "Bùi Kim Anh",
+      "method": "Cash on Delivery",
+      "amount": 447000,
+      "date": "2026-11-11",
+      "status": "Pending",
+      "refund": "None"
+    },
+    {
+      "id": "TXN110",
+      "orderId": "HD202611110",
+      "customer": "Hồ Hải Yến",
+      "method": "Bank Transfer",
+      "amount": 379000,
+      "date": "2026-11-12",
+      "status": "Failed",
+      "refund": "None"
+    },
+    {
+      "id": "TXN111",
+      "orderId": "HD202611111",
+      "customer": "Đỗ Nhật Minh",
+      "method": "E-wallet",
+      "amount": 390000,
+      "date": "2026-11-13",
+      "status": "Paid",
+      "refund": "None"
+    },
+    {
+      "id": "TXN112",
+      "orderId": "HD202611112",
+      "customer": "Vũ Tú Anh",
+      "method": "Cash on Delivery",
+      "amount": 645000,
+      "date": "2026-11-14",
+      "status": "Paid",
+      "refund": "None"
+    },
+    {
+      "id": "TXN113",
+      "orderId": "HD202611113",
+      "customer": "Pham Thi Dung",
+      "method": "Bank Transfer",
+      "amount": 390000,
+      "date": "2026-11-15",
+      "status": "Pending",
+      "refund": "None"
+    },
+    {
+      "id": "TXN114",
+      "orderId": "HD202611114",
+      "customer": "Tran Thi Binh",
+      "method": "E-wallet",
+      "amount": 470000,
+      "date": "2026-11-16",
+      "status": "Pending",
+      "refund": "None"
+    },
+    {
+      "id": "TXN115",
+      "orderId": "HD202611115",
+      "customer": "Trần Minh Khôi",
+      "method": "Bank Transfer",
+      "amount": 1170000,
+      "date": "2026-11-17",
+      "status": "Paid",
+      "refund": "Requested"
+    },
+    {
+      "id": "TXN116",
+      "orderId": "HD202611116",
+      "customer": "Tran Thi Binh",
+      "method": "Bank Transfer",
+      "amount": 420000,
+      "date": "2026-11-18",
+      "status": "Paid",
+      "refund": "None"
+    },
+    {
+      "id": "TXN117",
+      "orderId": "HD202611117",
+      "customer": "Nguyễn Ngọc Mai",
+      "method": "E-wallet",
+      "amount": 258000,
+      "date": "2026-11-19",
+      "status": "Paid",
+      "refund": "None"
+    },
+    {
+      "id": "TXN118",
+      "orderId": "HD202611118",
+      "customer": "Lê Thanh Huyền",
+      "method": "Cash on Delivery",
+      "amount": 237000,
+      "date": "2026-11-20",
+      "status": "Pending",
+      "refund": "None"
+    },
+    {
+      "id": "TXN119",
+      "orderId": "HD202611119",
+      "customer": "Phạm Gia Bảo",
+      "method": "Bank Transfer",
+      "amount": 414000,
+      "date": "2026-11-21",
+      "status": "Pending",
+      "refund": "None"
+    },
+    {
+      "id": "TXN120",
+      "orderId": "HD202611120",
+      "customer": "Võ Thùy Linh",
+      "method": "Bank Transfer",
+      "amount": 370000,
+      "date": "2026-11-22",
+      "status": "Failed",
+      "refund": "None"
+    },
+    {
+      "id": "TXN121",
+      "orderId": "HD202611121",
+      "customer": "Đặng Hoàng Nam",
+      "method": "Cash on Delivery",
+      "amount": 447000,
+      "date": "2026-11-23",
+      "status": "Paid",
+      "refund": "None"
+    },
+    {
+      "id": "TXN122",
+      "orderId": "HD202611122",
+      "customer": "Bùi Kim Anh",
+      "method": "Bank Transfer",
+      "amount": 475000,
+      "date": "2026-11-24",
+      "status": "Paid",
+      "refund": "None"
+    },
+    {
+      "id": "TXN123",
+      "orderId": "HD202611123",
+      "customer": "Hồ Hải Yến",
+      "method": "E-wallet",
+      "amount": 350000,
+      "date": "2026-11-25",
+      "status": "Pending",
+      "refund": "None"
+    },
+    {
+      "id": "TXN124",
+      "orderId": "HD202611124",
+      "customer": "Đỗ Nhật Minh",
+      "method": "Cash on Delivery",
+      "amount": 567000,
+      "date": "2026-11-26",
+      "status": "Pending",
+      "refund": "None"
+    },
+    {
+      "id": "TXN125",
+      "orderId": "HD202611125",
+      "customer": "Vũ Tú Anh",
+      "method": "Bank Transfer",
+      "amount": 318000,
+      "date": "2026-11-27",
+      "status": "Paid",
+      "refund": "None"
+    },
+    {
+      "id": "TXN126",
+      "orderId": "HD202611126",
+      "customer": "Pham Thi Dung",
+      "method": "E-wallet",
+      "amount": 558000,
+      "date": "2026-11-28",
+      "status": "Paid",
+      "refund": "None"
+    },
+    {
+      "id": "TXN127",
+      "orderId": "HD202611127",
+      "customer": "Tran Thi Binh",
+      "method": "Cash on Delivery",
+      "amount": 825000,
+      "date": "2026-11-29",
+      "status": "Pending",
+      "refund": "None"
+    },
+    {
+      "id": "TXN128",
+      "orderId": "HD202611128",
+      "customer": "Trần Minh Khôi",
+      "method": "Bank Transfer",
+      "amount": 394000,
+      "date": "2026-11-30",
+      "status": "Pending",
+      "refund": "None"
+    },
+    {
+      "id": "TXN129",
+      "orderId": "HD202612129",
+      "customer": "Tran Thi Binh",
+      "method": "E-wallet",
+      "amount": 620000,
+      "date": "2026-12-01",
+      "status": "Pending",
+      "refund": "None"
+    },
+    {
+      "id": "TXN130",
+      "orderId": "HD202612130",
+      "customer": "Nguyễn Ngọc Mai",
+      "method": "Bank Transfer",
+      "amount": 585000,
+      "date": "2026-12-02",
+      "status": "Failed",
+      "refund": "None"
+    },
+    {
+      "id": "TXN131",
+      "orderId": "HD202612131",
+      "customer": "Lê Thanh Huyền",
+      "method": "Bank Transfer",
+      "amount": 455000,
+      "date": "2026-12-03",
+      "status": "Paid",
+      "refund": "None"
+    },
+    {
+      "id": "TXN132",
+      "orderId": "HD202612132",
+      "customer": "Phạm Gia Bảo",
+      "method": "E-wallet",
+      "amount": 198000,
+      "date": "2026-12-04",
+      "status": "Paid",
+      "refund": "None"
+    },
+    {
+      "id": "TXN133",
+      "orderId": "HD202612133",
+      "customer": "Võ Thùy Linh",
+      "method": "Cash on Delivery",
+      "amount": 327000,
+      "date": "2026-12-05",
+      "status": "Pending",
+      "refund": "None"
+    },
+    {
+      "id": "TXN134",
+      "orderId": "HD202612134",
+      "customer": "Đặng Hoàng Nam",
+      "method": "Bank Transfer",
+      "amount": 535000,
+      "date": "2026-12-06",
+      "status": "Pending",
+      "refund": "None"
+    },
+    {
+      "id": "TXN135",
+      "orderId": "HD202612135",
+      "customer": "Bùi Kim Anh",
+      "method": "Bank Transfer",
+      "amount": 298000,
+      "date": "2026-12-07",
+      "status": "Paid",
+      "refund": "Requested"
+    },
+    {
+      "id": "TXN136",
+      "orderId": "HD202612136",
+      "customer": "Hồ Hải Yến",
+      "method": "Cash on Delivery",
+      "amount": 750000,
+      "date": "2026-12-08",
+      "status": "Paid",
+      "refund": "None"
+    },
+    {
+      "id": "TXN137",
+      "orderId": "HD202612137",
+      "customer": "Đỗ Nhật Minh",
+      "method": "Bank Transfer",
+      "amount": 274000,
+      "date": "2026-12-09",
+      "status": "Paid",
+      "refund": "None"
+    },
+    {
+      "id": "TXN138",
+      "orderId": "HD202612138",
+      "customer": "Vũ Tú Anh",
+      "method": "E-wallet",
+      "amount": 430000,
+      "date": "2026-12-10",
+      "status": "Paid",
+      "refund": "None"
+    },
+    {
+      "id": "TXN139",
+      "orderId": "HD202612139",
+      "customer": "Pham Thi Dung",
+      "method": "Cash on Delivery",
+      "amount": 615000,
+      "date": "2026-12-11",
+      "status": "Pending",
+      "refund": "None"
+    },
+    {
+      "id": "TXN140",
+      "orderId": "HD202612140",
+      "customer": "Tran Thi Binh",
+      "method": "Bank Transfer",
+      "amount": 384000,
+      "date": "2026-12-12",
       "status": "Failed",
       "refund": "None"
     }
@@ -329,6 +1642,150 @@
       "usage": "0 / 300",
       "start": "2026-12-01",
       "end": "2026-12-31",
+      "status": "Scheduled"
+    },
+    {
+      "id": "5",
+      "name": "Gói quà tháng 12",
+      "code": "GOIQUA12",
+      "kind": "Fixed Amount",
+      "discount": 30000,
+      "minimum": 180000,
+      "usage": "80 / 300",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "status": "Active"
+    },
+    {
+      "id": "6",
+      "name": "Ưu đãi cuối tuần",
+      "code": "CUOITUAN15",
+      "kind": "Percentage",
+      "discount": 15,
+      "minimum": 250000,
+      "usage": "26 / 150",
+      "start": "2026-12-12",
+      "end": "2026-12-13",
+      "status": "Active"
+    },
+    {
+      "id": "7",
+      "name": "Hỗ trợ giao hàng",
+      "code": "SHIP25K",
+      "kind": "Free Shipping",
+      "discount": 25000,
+      "minimum": 150000,
+      "usage": "95 / 200",
+      "start": "2026-12-01",
+      "end": "2026-12-25",
+      "status": "Active"
+    },
+    {
+      "id": "8",
+      "name": "Quà tặng cuối năm",
+      "code": "CUOINAM60",
+      "kind": "Fixed Amount",
+      "discount": 60000,
+      "minimum": 400000,
+      "usage": "0 / 120",
+      "start": "2026-12-20",
+      "end": "2026-12-31",
+      "status": "Scheduled"
+    },
+    {
+      "id": "9",
+      "name": "Ưu đãi đầu tháng",
+      "code": "DAUTHANG8",
+      "kind": "Percentage",
+      "discount": 8,
+      "minimum": 100000,
+      "usage": "120 / 120",
+      "start": "2026-12-01",
+      "end": "2026-12-07",
+      "status": "Expired"
+    },
+    {
+      "id": "10",
+      "name": "Hỗ trợ giao nội thành",
+      "code": "SHIP20K",
+      "kind": "Free Shipping",
+      "discount": 20000,
+      "minimum": 130000,
+      "usage": "37 / 150",
+      "start": "2026-12-04",
+      "end": "2026-12-31",
+      "status": "Active"
+    },
+    {
+      "id": "11",
+      "name": "Mua hai món",
+      "code": "DOIQUA45",
+      "kind": "Fixed Amount",
+      "discount": 45000,
+      "minimum": 300000,
+      "usage": "19 / 80",
+      "start": "2026-12-08",
+      "end": "2026-12-29",
+      "status": "Active"
+    },
+    {
+      "id": "12",
+      "name": "Ưu đãi tháng một",
+      "code": "THANG01",
+      "kind": "Percentage",
+      "discount": 10,
+      "minimum": 200000,
+      "usage": "0 / 100",
+      "start": "2027-01-01",
+      "end": "2027-01-31",
+      "status": "Scheduled"
+    },
+    {
+      "id": "13",
+      "name": "Lễ hội đồ thủ công",
+      "code": "THUCONG20",
+      "kind": "Percentage",
+      "discount": 20,
+      "minimum": 450000,
+      "usage": "22 / 70",
+      "start": "2026-12-06",
+      "end": "2026-12-28",
+      "status": "Active"
+    },
+    {
+      "id": "14",
+      "name": "Phiên chợ tháng 11",
+      "code": "PHIENCHO11",
+      "kind": "Fixed Amount",
+      "discount": 25000,
+      "minimum": 160000,
+      "usage": "150 / 150",
+      "start": "2026-11-20",
+      "end": "2026-11-30",
+      "status": "Expired"
+    },
+    {
+      "id": "15",
+      "name": "Món quà nhỏ",
+      "code": "QUANHO18",
+      "kind": "Fixed Amount",
+      "discount": 18000,
+      "minimum": 120000,
+      "usage": "19 / 90",
+      "start": "2026-12-05",
+      "end": "2026-12-27",
+      "status": "Active"
+    },
+    {
+      "id": "16",
+      "name": "Giao hàng tháng một",
+      "code": "SHIPTHANG01",
+      "kind": "Free Shipping",
+      "discount": 30000,
+      "minimum": 220000,
+      "usage": "0 / 100",
+      "start": "2027-01-01",
+      "end": "2027-01-10",
       "status": "Scheduled"
     }
   ],
@@ -412,6 +1869,306 @@
       "comment": "Vòng tay đẹp nhưng dây hơi chặt lúc mới đeo.",
       "date": "2026-11-27",
       "status": "Published"
+    },
+    {
+      "id": "RV009",
+      "customer": "Tran Thi Binh",
+      "product": "Túi Xách Len Móc Màu Kem",
+      "productId": "p7",
+      "rating": 5,
+      "comment": "Đường đan đều, dùng hằng ngày thấy chắc tay.",
+      "date": "2026-12-10",
+      "status": "Published"
+    },
+    {
+      "id": "RV010",
+      "customer": "Nguyễn Ngọc Mai",
+      "product": "Túi Đeo Chéo Len Xanh Rêu",
+      "productId": "p8",
+      "rating": 4,
+      "comment": "Màu thực tế hơi đậm hơn ảnh, chất len mềm.",
+      "date": "2026-12-11",
+      "status": "Published"
+    },
+    {
+      "id": "RV011",
+      "customer": "Lê Thanh Huyền",
+      "product": "Túi Tote Len Sọc Nâu",
+      "productId": "p9",
+      "rating": 5,
+      "comment": "Đóng gói sạch, mua làm quà rất hợp.",
+      "date": "2026-12-12",
+      "status": "Pending"
+    },
+    {
+      "id": "RV012",
+      "customer": "Phạm Gia Bảo",
+      "product": "Khăn Len Gân Màu Be",
+      "productId": "p10",
+      "rating": 5,
+      "comment": "Sản phẩm đúng kích thước mình cần.",
+      "date": "2026-12-10",
+      "status": "Published"
+    },
+    {
+      "id": "RV013",
+      "customer": "Võ Thùy Linh",
+      "product": "Khăn Len Xanh Navy",
+      "productId": "p11",
+      "rating": 4,
+      "comment": "Len không bị xù sau vài lần dùng.",
+      "date": "2026-12-11",
+      "status": "Published"
+    },
+    {
+      "id": "RV014",
+      "customer": "Lê Thanh Huyền",
+      "product": "Khăn Len Hồng Đất",
+      "productId": "p12",
+      "rating": 5,
+      "comment": "Mình thích màu này, nhìn ngoài dịu hơn mình tưởng.",
+      "date": "2026-12-12",
+      "status": "Published"
+    },
+    {
+      "id": "RV015",
+      "customer": "Phạm Gia Bảo",
+      "product": "Móc Khóa Gấu Len Màu Kem",
+      "productId": "p13",
+      "rating": 5,
+      "comment": "Gấu len nhỏ gọn, móc vào balô vừa đẹp.",
+      "date": "2026-12-10",
+      "status": "Published"
+    },
+    {
+      "id": "RV016",
+      "customer": "Hồ Hải Yến",
+      "product": "Móc Khóa Gấu Len Màu Nâu",
+      "productId": "p14",
+      "rating": 3,
+      "comment": "Gấu may kín, không lộ bông ở đường nối.",
+      "date": "2026-12-11",
+      "status": "Reported"
+    },
+    {
+      "id": "RV017",
+      "customer": "Tran Thi Binh",
+      "product": "Gấu Len Mini Áo Xanh",
+      "productId": "p15",
+      "rating": 5,
+      "comment": "Màu len đẹp, phần nơ hơi lệch nhẹ.",
+      "date": "2026-12-12",
+      "status": "Pending"
+    },
+    {
+      "id": "RV018",
+      "customer": "Nguyễn Ngọc Mai",
+      "product": "Gấu Len Mini Áo Vàng",
+      "productId": "p16",
+      "rating": 5,
+      "comment": "Gói quà gọn, em mình rất thích.",
+      "date": "2026-12-10",
+      "status": "Published"
+    },
+    {
+      "id": "RV019",
+      "customer": "Hồ Hải Yến",
+      "product": "Gấu Len Cặp Đôi",
+      "productId": "p17",
+      "rating": 4,
+      "comment": "Đường móc chắc, cầm không bị xẹp.",
+      "date": "2026-12-12",
+      "status": "Published"
+    },
+    {
+      "id": "RV020",
+      "customer": "Phạm Gia Bảo",
+      "product": "Gấu Len Ôm Tim",
+      "productId": "p18",
+      "rating": 5,
+      "comment": "Kích thước nhỏ đúng như mô tả.",
+      "date": "2026-12-12",
+      "status": "Published"
+    },
+    {
+      "id": "RV021",
+      "customer": "Đỗ Nhật Minh",
+      "product": "Cốc Gốm Hoa Cúc",
+      "productId": "p19",
+      "rating": 5,
+      "comment": "Quai cầm vừa tay, men bên trong mịn.",
+      "date": "2026-12-10",
+      "status": "Published"
+    },
+    {
+      "id": "RV022",
+      "customer": "Vũ Tú Anh",
+      "product": "Cốc Gốm Men Xanh Rêu",
+      "productId": "p20",
+      "rating": 4,
+      "comment": "Cốc gói kỹ, nhận nguyên vẹn.",
+      "date": "2026-12-11",
+      "status": "Published"
+    },
+    {
+      "id": "RV023",
+      "customer": "Bùi Kim Anh",
+      "product": "Cốc Gốm Men Kem Chấm Nâu",
+      "productId": "p21",
+      "rating": 5,
+      "comment": "Họa tiết rất xinh, hai chiếc có độ đậm nhạt khác nhau.",
+      "date": "2026-12-12",
+      "status": "Pending"
+    },
+    {
+      "id": "RV024",
+      "customer": "Hồ Hải Yến",
+      "product": "Cốc Gốm Hoa Oải Hương",
+      "productId": "p22",
+      "rating": 5,
+      "comment": "Cốc cầm chắc tay, đáy hơi dày so với mình nghĩ.",
+      "date": "2026-12-10",
+      "status": "Published"
+    },
+    {
+      "id": "RV025",
+      "customer": "Trần Minh Khôi",
+      "product": "Cặp Cốc Gốm Vẽ Lá",
+      "productId": "p23",
+      "rating": 4,
+      "comment": "Dùng uống trà mỗi sáng rất hợp.",
+      "date": "2026-12-11",
+      "status": "Published"
+    },
+    {
+      "id": "RV026",
+      "customer": "Tran Thi Binh",
+      "product": "Cốc Gốm Men Trắng Dập Hoa",
+      "productId": "p24",
+      "rating": 5,
+      "comment": "Màu men đẹp, nhìn rõ vân khi để cạnh cửa sổ.",
+      "date": "2026-12-12",
+      "status": "Published"
+    },
+    {
+      "id": "RV027",
+      "customer": "Lê Thanh Huyền",
+      "product": "Vòng Tay Macrame Đá Mắt Hổ",
+      "productId": "p25",
+      "rating": 3,
+      "comment": "Dây rút dễ chỉnh, mình đeo vừa tay.",
+      "date": "2026-12-10",
+      "status": "Reported"
+    },
+    {
+      "id": "RV028",
+      "customer": "Phạm Gia Bảo",
+      "product": "Vòng Tay Macrame Đá Thạch Anh Hồng",
+      "productId": "p26",
+      "rating": 4,
+      "comment": "Hạt đá đẹp, dây không cấn khi đeo.",
+      "date": "2026-12-11",
+      "status": "Published"
+    },
+    {
+      "id": "RV029",
+      "customer": "Võ Thùy Linh",
+      "product": "Vòng Tay Macrame Hạt Gỗ",
+      "productId": "p27",
+      "rating": 5,
+      "comment": "Vòng nhẹ, màu sắc hợp ảnh minh họa.",
+      "date": "2026-12-12",
+      "status": "Pending"
+    },
+    {
+      "id": "RV030",
+      "customer": "Đặng Hoàng Nam",
+      "product": "Vòng Tay Macrame Đá Xanh",
+      "productId": "p28",
+      "rating": 5,
+      "comment": "Mình thích kiểu nút trượt, đeo một mình được.",
+      "date": "2026-12-10",
+      "status": "Published"
+    },
+    {
+      "id": "RV031",
+      "customer": "Bùi Kim Anh",
+      "product": "Vòng Tay Macrame Đôi",
+      "productId": "p29",
+      "rating": 4,
+      "comment": "Dây hơi cứng lúc đầu, dùng vài hôm thì mềm hơn.",
+      "date": "2026-12-11",
+      "status": "Published"
+    },
+    {
+      "id": "RV032",
+      "customer": "Đặng Hoàng Nam",
+      "product": "Vòng Tay Macrame Đá Mặt Trăng",
+      "productId": "p30",
+      "rating": 5,
+      "comment": "Vòng đóng hộp gọn, hợp làm quà nhỏ.",
+      "date": "2026-12-12",
+      "status": "Published"
+    },
+    {
+      "id": "RV033",
+      "customer": "Trần Minh Khôi",
+      "product": "Nến Thơm Sả Chanh",
+      "productId": "p31",
+      "rating": 5,
+      "comment": "Hương nhẹ, hợp phòng ngủ nhỏ.",
+      "date": "2026-12-10",
+      "status": "Published"
+    },
+    {
+      "id": "RV034",
+      "customer": "Nguyễn Ngọc Mai",
+      "product": "Nến Thơm Trà Trắng",
+      "productId": "p32",
+      "rating": 4,
+      "comment": "Bấc cháy đều, hộp nến đóng gói chắc.",
+      "date": "2026-12-11",
+      "status": "Published"
+    },
+    {
+      "id": "RV035",
+      "customer": "Tran Thi Binh",
+      "product": "Nến Thơm Vani Quế",
+      "productId": "p33",
+      "rating": 5,
+      "comment": "Mùi thơm dễ chịu, không bị gắt.",
+      "date": "2026-12-12",
+      "status": "Pending"
+    },
+    {
+      "id": "RV036",
+      "customer": "Phạm Gia Bảo",
+      "product": "Nến Thơm Oải Hương",
+      "productId": "p34",
+      "rating": 5,
+      "comment": "Nến có mùi thơm rõ hơn sau khoảng nửa giờ.",
+      "date": "2026-12-10",
+      "status": "Published"
+    },
+    {
+      "id": "RV037",
+      "customer": "Vũ Tú Anh",
+      "product": "Nến Thơm Gỗ Tuyết Tùng",
+      "productId": "p35",
+      "rating": 4,
+      "comment": "Mình mua làm quà, hộp còn nguyên khi nhận.",
+      "date": "2026-12-11",
+      "status": "Published"
+    },
+    {
+      "id": "RV038",
+      "customer": "Pham Thi Dung",
+      "product": "Bộ Hai Nến Thơm Mini",
+      "productId": "p36",
+      "rating": 3,
+      "comment": "Lọ nến đẹp, mùi nhẹ hơn mình mong đợi.",
+      "date": "2026-12-12",
+      "status": "Reported"
     }
   ],
   "shipping": [
@@ -454,6 +2211,256 @@
       "fee": 35000,
       "expected": "2026-11-27",
       "status": "Failed"
+    },
+    {
+      "id": "SHP101",
+      "orderId": "HD202611101",
+      "customer": "Tran Thi Binh",
+      "carrier": "Giao Hàng Nhanh",
+      "tracking": "GHN2026101",
+      "fee": 25000,
+      "expected": "2026-11-07",
+      "status": "Delivered"
+    },
+    {
+      "id": "SHP102",
+      "orderId": "HD202611102",
+      "customer": "Trần Minh Khôi",
+      "carrier": "Viettel Post",
+      "tracking": "VTP2026102",
+      "fee": 30000,
+      "expected": "2026-11-08",
+      "status": "In Transit"
+    },
+    {
+      "id": "SHP103",
+      "orderId": "HD202611103",
+      "customer": "Tran Thi Binh",
+      "carrier": "Giao Hàng Tiết Kiệm",
+      "tracking": "GHTK2026103",
+      "fee": 20000,
+      "expected": "2026-11-09",
+      "status": "Preparing"
+    },
+    {
+      "id": "SHP106",
+      "orderId": "HD202611106",
+      "customer": "Phạm Gia Bảo",
+      "carrier": "Giao Hàng Tiết Kiệm",
+      "tracking": "GHTK2026106",
+      "fee": 20000,
+      "expected": "2026-11-12",
+      "status": "Delivered"
+    },
+    {
+      "id": "SHP107",
+      "orderId": "HD202611107",
+      "customer": "Võ Thùy Linh",
+      "carrier": "Giao Hàng Nhanh",
+      "tracking": "GHN2026107",
+      "fee": 25000,
+      "expected": "2026-11-13",
+      "status": "In Transit"
+    },
+    {
+      "id": "SHP108",
+      "orderId": "HD202611108",
+      "customer": "Đặng Hoàng Nam",
+      "carrier": "Viettel Post",
+      "tracking": "VTP2026108",
+      "fee": 30000,
+      "expected": "2026-11-14",
+      "status": "Preparing"
+    },
+    {
+      "id": "SHP111",
+      "orderId": "HD202611111",
+      "customer": "Đỗ Nhật Minh",
+      "carrier": "Viettel Post",
+      "tracking": "VTP2026111",
+      "fee": 30000,
+      "expected": "2026-11-17",
+      "status": "Delivered"
+    },
+    {
+      "id": "SHP112",
+      "orderId": "HD202611112",
+      "customer": "Vũ Tú Anh",
+      "carrier": "Giao Hàng Tiết Kiệm",
+      "tracking": "GHTK2026112",
+      "fee": 20000,
+      "expected": "2026-11-18",
+      "status": "Delivered"
+    },
+    {
+      "id": "SHP113",
+      "orderId": "HD202611113",
+      "customer": "Pham Thi Dung",
+      "carrier": "Giao Hàng Nhanh",
+      "tracking": "GHN2026113",
+      "fee": 25000,
+      "expected": "2026-11-19",
+      "status": "Preparing"
+    },
+    {
+      "id": "SHP116",
+      "orderId": "HD202611116",
+      "customer": "Tran Thi Binh",
+      "carrier": "Giao Hàng Nhanh",
+      "tracking": "GHN2026116",
+      "fee": 25000,
+      "expected": "2026-11-22",
+      "status": "Delivered"
+    },
+    {
+      "id": "SHP117",
+      "orderId": "HD202611117",
+      "customer": "Nguyễn Ngọc Mai",
+      "carrier": "Viettel Post",
+      "tracking": "VTP2026117",
+      "fee": 30000,
+      "expected": "2026-11-23",
+      "status": "In Transit"
+    },
+    {
+      "id": "SHP118",
+      "orderId": "HD202611118",
+      "customer": "Lê Thanh Huyền",
+      "carrier": "Giao Hàng Tiết Kiệm",
+      "tracking": "GHTK2026118",
+      "fee": 20000,
+      "expected": "2026-11-24",
+      "status": "Preparing"
+    },
+    {
+      "id": "SHP121",
+      "orderId": "HD202611121",
+      "customer": "Đặng Hoàng Nam",
+      "carrier": "Giao Hàng Tiết Kiệm",
+      "tracking": "GHTK2026121",
+      "fee": 20000,
+      "expected": "2026-11-27",
+      "status": "Delivered"
+    },
+    {
+      "id": "SHP122",
+      "orderId": "HD202611122",
+      "customer": "Bùi Kim Anh",
+      "carrier": "Giao Hàng Nhanh",
+      "tracking": "GHN2026122",
+      "fee": 25000,
+      "expected": "2026-11-28",
+      "status": "In Transit"
+    },
+    {
+      "id": "SHP123",
+      "orderId": "HD202611123",
+      "customer": "Hồ Hải Yến",
+      "carrier": "Viettel Post",
+      "tracking": "VTP2026123",
+      "fee": 30000,
+      "expected": "2026-11-29",
+      "status": "Preparing"
+    },
+    {
+      "id": "SHP125",
+      "orderId": "HD202611125",
+      "customer": "Vũ Tú Anh",
+      "carrier": "Giao Hàng Nhanh",
+      "tracking": "GHN2026125",
+      "fee": 25000,
+      "expected": "2026-12-01",
+      "status": "Delivered"
+    },
+    {
+      "id": "SHP126",
+      "orderId": "HD202611126",
+      "customer": "Pham Thi Dung",
+      "carrier": "Viettel Post",
+      "tracking": "VTP2026126",
+      "fee": 30000,
+      "expected": "2026-12-02",
+      "status": "Delivered"
+    },
+    {
+      "id": "SHP127",
+      "orderId": "HD202611127",
+      "customer": "Tran Thi Binh",
+      "carrier": "Giao Hàng Tiết Kiệm",
+      "tracking": "GHTK2026127",
+      "fee": 20000,
+      "expected": "2026-12-03",
+      "status": "In Transit"
+    },
+    {
+      "id": "SHP128",
+      "orderId": "HD202611128",
+      "customer": "Trần Minh Khôi",
+      "carrier": "Giao Hàng Nhanh",
+      "tracking": "GHN2026128",
+      "fee": 25000,
+      "expected": "2026-12-04",
+      "status": "Preparing"
+    },
+    {
+      "id": "SHP131",
+      "orderId": "HD202612131",
+      "customer": "Lê Thanh Huyền",
+      "carrier": "Giao Hàng Nhanh",
+      "tracking": "GHN2026131",
+      "fee": 25000,
+      "expected": "2026-12-07",
+      "status": "Delivered"
+    },
+    {
+      "id": "SHP132",
+      "orderId": "HD202612132",
+      "customer": "Phạm Gia Bảo",
+      "carrier": "Viettel Post",
+      "tracking": "VTP2026132",
+      "fee": 30000,
+      "expected": "2026-12-08",
+      "status": "In Transit"
+    },
+    {
+      "id": "SHP133",
+      "orderId": "HD202612133",
+      "customer": "Võ Thùy Linh",
+      "carrier": "Giao Hàng Tiết Kiệm",
+      "tracking": "GHTK2026133",
+      "fee": 20000,
+      "expected": "2026-12-09",
+      "status": "Preparing"
+    },
+    {
+      "id": "SHP136",
+      "orderId": "HD202612136",
+      "customer": "Hồ Hải Yến",
+      "carrier": "Giao Hàng Tiết Kiệm",
+      "tracking": "GHTK2026136",
+      "fee": 20000,
+      "expected": "2026-12-12",
+      "status": "Delivered"
+    },
+    {
+      "id": "SHP137",
+      "orderId": "HD202612137",
+      "customer": "Đỗ Nhật Minh",
+      "carrier": "Giao Hàng Nhanh",
+      "tracking": "GHN2026137",
+      "fee": 25000,
+      "expected": "2026-12-13",
+      "status": "In Transit"
+    },
+    {
+      "id": "SHP138",
+      "orderId": "HD202612138",
+      "customer": "Vũ Tú Anh",
+      "carrier": "Viettel Post",
+      "tracking": "VTP2026138",
+      "fee": 30000,
+      "expected": "2026-12-12",
+      "status": "Delivered"
     }
   ],
   "support": [
@@ -492,6 +2499,114 @@
       "date": "2026-11-23",
       "priority": "Low",
       "status": "Resolved"
+    },
+    {
+      "id": "TKT005",
+      "customer": "Trần Minh Khôi",
+      "subject": "Hỏi ngày giao hàng dự kiến",
+      "category": "Shipping",
+      "date": "2026-12-01",
+      "priority": "Medium",
+      "status": "Open"
+    },
+    {
+      "id": "TKT006",
+      "customer": "Nguyễn Ngọc Mai",
+      "subject": "Chuyển khoản rồi nhưng đơn vẫn chờ xác nhận",
+      "category": "Payment",
+      "date": "2026-12-02",
+      "priority": "High",
+      "status": "In Progress"
+    },
+    {
+      "id": "TKT007",
+      "customer": "Lê Thanh Huyền",
+      "subject": "Cốc gốm bị nứt khi mở hộp",
+      "category": "Product Quality",
+      "date": "2026-12-03",
+      "priority": "High",
+      "status": "Open"
+    },
+    {
+      "id": "TKT008",
+      "customer": "Phạm Gia Bảo",
+      "subject": "Yêu cầu hoàn tiền cho đơn đã hủy",
+      "category": "Return and Refund",
+      "date": "2026-12-04",
+      "priority": "High",
+      "status": "In Progress"
+    },
+    {
+      "id": "TKT009",
+      "customer": "Võ Thùy Linh",
+      "subject": "Cập nhật số điện thoại người nhận",
+      "category": "Shipping",
+      "date": "2026-12-05",
+      "priority": "Medium",
+      "status": "Resolved"
+    },
+    {
+      "id": "TKT010",
+      "customer": "Đặng Hoàng Nam",
+      "subject": "Kiểm tra vì sao thanh toán thất bại",
+      "category": "Payment",
+      "date": "2026-12-06",
+      "priority": "Medium",
+      "status": "Open"
+    },
+    {
+      "id": "TKT011",
+      "customer": "Bùi Kim Anh",
+      "subject": "Hỏi cách vệ sinh túi len",
+      "category": "Product Quality",
+      "date": "2026-12-07",
+      "priority": "Low",
+      "status": "Resolved"
+    },
+    {
+      "id": "TKT012",
+      "customer": "Hồ Hải Yến",
+      "subject": "Đổi vòng tay sang kích thước lớn hơn",
+      "category": "Return and Refund",
+      "date": "2026-12-08",
+      "priority": "Medium",
+      "status": "In Progress"
+    },
+    {
+      "id": "TKT013",
+      "customer": "Trần Minh Khôi",
+      "subject": "Chưa thấy đơn vị vận chuyển cập nhật",
+      "category": "Shipping",
+      "date": "2026-12-09",
+      "priority": "High",
+      "status": "In Progress"
+    },
+    {
+      "id": "TKT014",
+      "customer": "Nguyễn Ngọc Mai",
+      "subject": "Xin lại thông tin chuyển khoản",
+      "category": "Payment",
+      "date": "2026-12-10",
+      "priority": "Low",
+      "status": "Resolved"
+    },
+    {
+      "id": "TKT015",
+      "customer": "Lê Thanh Huyền",
+      "subject": "Bấc nến bị tắt sau khi châm",
+      "category": "Product Quality",
+      "date": "2026-12-11",
+      "priority": "Medium",
+      "status": "Open"
+    },
+    {
+      "id": "TKT016",
+      "customer": "Phạm Gia Bảo",
+      "subject": "Đổi màu gấu len trong đơn đã nhận",
+      "category": "Return and Refund",
+      "date": "2026-12-12",
+      "priority": "Low",
+      "status": "Resolved"
     }
   ],
   "addresses": [
@@ -515,6 +2630,28 @@
       "ward": "Bến Nghé",
       "detail": "45 Nguyễn Huệ",
       "type": "Văn phòng",
+      "isDefault": false
+    },
+    {
+      "id": 3,
+      "fullName": "Nguyễn Văn An",
+      "phone": "0901234567",
+      "province": "TP. Hồ Chí Minh",
+      "district": "Quận 3",
+      "ward": "Phường 7",
+      "detail": "18 Đường Nguyễn Thông",
+      "type": "Văn phòng",
+      "isDefault": false
+    },
+    {
+      "id": 4,
+      "fullName": "Nguyễn Văn An",
+      "phone": "0901234567",
+      "province": "TP. Hồ Chí Minh",
+      "district": "Bình Thạnh",
+      "ward": "Phường 25",
+      "detail": "52 Đường D2",
+      "type": "Nhà riêng",
       "isDefault": false
     }
   ],
@@ -552,6 +2689,60 @@
       "avatar": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=100",
       "lastMessage": "Shop đã gửi đơn hàng rồi ạ.",
       "time": "20/11",
+      "unread": 0,
+      "online": false
+    },
+    {
+      "id": 5,
+      "name": "Xưởng Gốm Thềm Nhà",
+      "avatar": "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=100",
+      "lastMessage": "Có bạn nhé, shop sẽ bọc chống sốc trước khi cho vào hộp.",
+      "time": "09:25",
+      "unread": 1,
+      "online": true
+    },
+    {
+      "id": 6,
+      "name": "Nến Mộc Hương",
+      "avatar": "https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?w=100",
+      "lastMessage": "Bạn có thể chọn trà trắng hoặc oải hương nhé.",
+      "time": "10:25",
+      "unread": 0,
+      "online": false
+    },
+    {
+      "id": 7,
+      "name": "Góc Vòng Tay Mộc",
+      "avatar": "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=100",
+      "lastMessage": "Dạ có nút trượt, bạn có thể tự nới dây.",
+      "time": "11:25",
+      "unread": 0,
+      "online": true
+    },
+    {
+      "id": 8,
+      "name": "Tiệm Túi Mộc Miên",
+      "avatar": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=100",
+      "lastMessage": "Dạ mẫu màu kem có lót vải và một túi nhỏ bên trong.",
+      "time": "12:25",
+      "unread": 1,
+      "online": false
+    },
+    {
+      "id": 9,
+      "name": "Hộp Quà Thủ Công",
+      "avatar": "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=100",
+      "lastMessage": "Có ạ, bạn gửi nội dung lời chúc giúp shop nhé.",
+      "time": "13:25",
+      "unread": 0,
+      "online": true
+    },
+    {
+      "id": 10,
+      "name": "Gấu Len Vườn Nhỏ",
+      "avatar": "https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?w=100",
+      "lastMessage": "Dạ được, bạn ghi hai màu muốn chọn khi đặt hàng nha.",
+      "time": "14:25",
       "unread": 0,
       "online": false
     }
@@ -628,6 +2819,150 @@
       "time": "16:00",
       "sourceId": 1,
       "chatId": 4
+    },
+    {
+      "id": "M5-1",
+      "sender": "shop",
+      "text": "Chào bạn, mình có thể giúp gì cho bạn?",
+      "time": "09:10",
+      "sourceId": 1,
+      "chatId": 5
+    },
+    {
+      "id": "M5-2",
+      "sender": "user",
+      "text": "Cốc gốm có đóng hộp quà được không ạ?",
+      "time": "09:15",
+      "sourceId": 2,
+      "chatId": 5
+    },
+    {
+      "id": "M5-3",
+      "sender": "shop",
+      "text": "Có bạn nhé, shop sẽ bọc chống sốc trước khi cho vào hộp.",
+      "time": "09:25",
+      "sourceId": 3,
+      "chatId": 5
+    },
+    {
+      "id": "M6-1",
+      "sender": "shop",
+      "text": "Chào bạn, mình có thể giúp gì cho bạn?",
+      "time": "10:10",
+      "sourceId": 1,
+      "chatId": 6
+    },
+    {
+      "id": "M6-2",
+      "sender": "user",
+      "text": "Mình muốn chọn mùi nhẹ cho phòng nhỏ.",
+      "time": "10:15",
+      "sourceId": 2,
+      "chatId": 6
+    },
+    {
+      "id": "M6-3",
+      "sender": "shop",
+      "text": "Bạn có thể chọn trà trắng hoặc oải hương nhé.",
+      "time": "10:25",
+      "sourceId": 3,
+      "chatId": 6
+    },
+    {
+      "id": "M7-1",
+      "sender": "shop",
+      "text": "Chào bạn, mình có thể giúp gì cho bạn?",
+      "time": "11:10",
+      "sourceId": 1,
+      "chatId": 7
+    },
+    {
+      "id": "M7-2",
+      "sender": "user",
+      "text": "Vòng tay này có chỉnh độ rộng được không?",
+      "time": "11:15",
+      "sourceId": 2,
+      "chatId": 7
+    },
+    {
+      "id": "M7-3",
+      "sender": "shop",
+      "text": "Dạ có nút trượt, bạn có thể tự nới dây.",
+      "time": "11:25",
+      "sourceId": 3,
+      "chatId": 7
+    },
+    {
+      "id": "M8-1",
+      "sender": "shop",
+      "text": "Chào bạn, mình có thể giúp gì cho bạn?",
+      "time": "12:10",
+      "sourceId": 1,
+      "chatId": 8
+    },
+    {
+      "id": "M8-2",
+      "sender": "user",
+      "text": "Túi len có lót bên trong không shop?",
+      "time": "12:15",
+      "sourceId": 2,
+      "chatId": 8
+    },
+    {
+      "id": "M8-3",
+      "sender": "shop",
+      "text": "Dạ mẫu màu kem có lót vải và một túi nhỏ bên trong.",
+      "time": "12:25",
+      "sourceId": 3,
+      "chatId": 8
+    },
+    {
+      "id": "M9-1",
+      "sender": "shop",
+      "text": "Chào bạn, mình có thể giúp gì cho bạn?",
+      "time": "13:10",
+      "sourceId": 1,
+      "chatId": 9
+    },
+    {
+      "id": "M9-2",
+      "sender": "user",
+      "text": "Shop có kèm thiệp viết tay không?",
+      "time": "13:15",
+      "sourceId": 2,
+      "chatId": 9
+    },
+    {
+      "id": "M9-3",
+      "sender": "shop",
+      "text": "Có ạ, bạn gửi nội dung lời chúc giúp shop nhé.",
+      "time": "13:25",
+      "sourceId": 3,
+      "chatId": 9
+    },
+    {
+      "id": "M10-1",
+      "sender": "shop",
+      "text": "Chào bạn, mình có thể giúp gì cho bạn?",
+      "time": "14:10",
+      "sourceId": 1,
+      "chatId": 10
+    },
+    {
+      "id": "M10-2",
+      "sender": "user",
+      "text": "Mình muốn đặt hai gấu màu khác nhau.",
+      "time": "14:15",
+      "sourceId": 2,
+      "chatId": 10
+    },
+    {
+      "id": "M10-3",
+      "sender": "shop",
+      "text": "Dạ được, bạn ghi hai màu muốn chọn khi đặt hàng nha.",
+      "time": "14:25",
+      "sourceId": 3,
+      "chatId": 10
     }
   ],
   "vouchers": [
@@ -689,6 +3024,114 @@
       "maxDiscount": 30000,
       "expiry": "01/11/2026",
       "status": "expired",
+      "type": "money"
+    },
+    {
+      "id": 6,
+      "code": "GOIQUA12",
+      "title": "Giảm 30.000đ",
+      "description": "Gói quà tháng 12",
+      "discount": "30.000đ",
+      "minOrder": 180000,
+      "maxDiscount": 30000,
+      "expiry": "31/12/2026",
+      "status": "available",
+      "type": "money"
+    },
+    {
+      "id": 7,
+      "code": "CUOITUAN15",
+      "title": "Giảm 15%",
+      "description": "Ưu đãi cuối tuần",
+      "discount": "15%",
+      "minOrder": 250000,
+      "maxDiscount": 65000,
+      "expiry": "13/12/2026",
+      "status": "available",
+      "type": "percent"
+    },
+    {
+      "id": 8,
+      "code": "SHIP25K",
+      "title": "Miễn phí vận chuyển",
+      "description": "Hỗ trợ giao hàng",
+      "discount": "Free ship",
+      "minOrder": 150000,
+      "maxDiscount": 25000,
+      "expiry": "25/12/2026",
+      "status": "available",
+      "type": "shipping"
+    },
+    {
+      "id": 9,
+      "code": "DAUTHANG8",
+      "title": "Giảm 8%",
+      "description": "Ưu đãi đầu tháng",
+      "discount": "8%",
+      "minOrder": 100000,
+      "maxDiscount": 65000,
+      "expiry": "07/12/2026",
+      "status": "expired",
+      "type": "percent"
+    },
+    {
+      "id": 10,
+      "code": "SHIP20K",
+      "title": "Miễn phí vận chuyển",
+      "description": "Hỗ trợ giao nội thành",
+      "discount": "Free ship",
+      "minOrder": 130000,
+      "maxDiscount": 20000,
+      "expiry": "31/12/2026",
+      "status": "used",
+      "type": "shipping"
+    },
+    {
+      "id": 11,
+      "code": "DOIQUA45",
+      "title": "Giảm 45.000đ",
+      "description": "Mua hai món",
+      "discount": "45.000đ",
+      "minOrder": 300000,
+      "maxDiscount": 45000,
+      "expiry": "29/12/2026",
+      "status": "available",
+      "type": "money"
+    },
+    {
+      "id": 12,
+      "code": "THUCONG20",
+      "title": "Giảm 20%",
+      "description": "Lễ hội đồ thủ công",
+      "discount": "20%",
+      "minOrder": 450000,
+      "maxDiscount": 120000,
+      "expiry": "28/12/2026",
+      "status": "available",
+      "type": "percent"
+    },
+    {
+      "id": 13,
+      "code": "PHIENCHO11",
+      "title": "Giảm 25.000đ",
+      "description": "Phiên chợ tháng 11",
+      "discount": "25.000đ",
+      "minOrder": 160000,
+      "maxDiscount": 25000,
+      "expiry": "30/11/2026",
+      "status": "expired",
+      "type": "money"
+    },
+    {
+      "id": 14,
+      "code": "QUANHO18",
+      "title": "Giảm 18.000đ",
+      "description": "Món quà nhỏ",
+      "discount": "18.000đ",
+      "minOrder": 120000,
+      "maxDiscount": 18000,
+      "expiry": "27/12/2026",
+      "status": "available",
       "type": "money"
     }
   ],
@@ -1543,6 +3986,690 @@
           "image": "",
           "price": 35000,
           "quantity": 3
+        }
+      ],
+      "userId": "2"
+    },
+    {
+      "id": "HD202611101",
+      "date": "03/11/2026",
+      "status": "completed",
+      "total": 420000,
+      "items": [
+        {
+          "name": "Túi Xách Len Móc Màu Kem",
+          "image": "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=500&auto=format&fit=crop&q=60",
+          "price": 275000,
+          "quantity": 1
+        },
+        {
+          "name": "Gấu Len Mini Áo Xanh",
+          "image": "https://images.unsplash.com/photo-1563089145-599997674d42?w=500&auto=format&fit=crop&q=60",
+          "price": 145000,
+          "quantity": 1
+        }
+      ],
+      "userId": "2"
+    },
+    {
+      "id": "HD202611102",
+      "date": "04/11/2026",
+      "status": "shipping",
+      "total": 490000,
+      "items": [
+        {
+          "name": "Túi Đeo Chéo Len Xanh Rêu",
+          "image": "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=500&auto=format&fit=crop&q=60",
+          "price": 245000,
+          "quantity": 2
+        }
+      ],
+      "userId": "5"
+    },
+    {
+      "id": "HD202611103",
+      "date": "05/11/2026",
+      "status": "processing",
+      "total": 930000,
+      "items": [
+        {
+          "name": "Túi Tote Len Sọc Nâu",
+          "image": "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=500&auto=format&fit=crop&q=60",
+          "price": 310000,
+          "quantity": 3
+        }
+      ],
+      "userId": "2"
+    },
+    {
+      "id": "HD202611104",
+      "date": "06/11/2026",
+      "status": "pending",
+      "total": 390000,
+      "items": [
+        {
+          "name": "Khăn Len Gân Màu Be",
+          "image": "https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=500&auto=format&fit=crop&q=60",
+          "price": 195000,
+          "quantity": 1
+        },
+        {
+          "name": "Cốc Gốm Hoa Cúc",
+          "image": "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=500&auto=format&fit=crop&q=60",
+          "price": 195000,
+          "quantity": 1
+        }
+      ],
+      "userId": "6"
+    },
+    {
+      "id": "HD202611105",
+      "date": "07/11/2026",
+      "status": "cancelled",
+      "total": 480000,
+      "items": [
+        {
+          "name": "Khăn Len Hồng Đất",
+          "image": "https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=500&auto=format&fit=crop&q=60",
+          "price": 240000,
+          "quantity": 2
+        }
+      ],
+      "userId": "7"
+    },
+    {
+      "id": "HD202611106",
+      "date": "08/11/2026",
+      "status": "completed",
+      "total": 297000,
+      "items": [
+        {
+          "name": "Móc Khóa Gấu Len Màu Kem",
+          "image": "https://images.unsplash.com/photo-1563089145-599997674d42?w=500&auto=format&fit=crop&q=60",
+          "price": 99000,
+          "quantity": 3
+        }
+      ],
+      "userId": "8"
+    },
+    {
+      "id": "HD202611107",
+      "date": "09/11/2026",
+      "status": "shipping",
+      "total": 344000,
+      "items": [
+        {
+          "name": "Móc Khóa Gấu Len Màu Nâu",
+          "image": "https://images.unsplash.com/photo-1563089145-599997674d42?w=500&auto=format&fit=crop&q=60",
+          "price": 109000,
+          "quantity": 1
+        },
+        {
+          "name": "Cốc Gốm Hoa Oải Hương",
+          "image": "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=500&auto=format&fit=crop&q=60",
+          "price": 235000,
+          "quantity": 1
+        }
+      ],
+      "userId": "9"
+    },
+    {
+      "id": "HD202611108",
+      "date": "10/11/2026",
+      "status": "processing",
+      "total": 290000,
+      "items": [
+        {
+          "name": "Gấu Len Mini Áo Xanh",
+          "image": "https://images.unsplash.com/photo-1563089145-599997674d42?w=500&auto=format&fit=crop&q=60",
+          "price": 145000,
+          "quantity": 2
+        }
+      ],
+      "userId": "10"
+    },
+    {
+      "id": "HD202611109",
+      "date": "11/11/2026",
+      "status": "pending",
+      "total": 447000,
+      "items": [
+        {
+          "name": "Gấu Len Mini Áo Vàng",
+          "image": "https://images.unsplash.com/photo-1563089145-599997674d42?w=500&auto=format&fit=crop&q=60",
+          "price": 149000,
+          "quantity": 3
+        }
+      ],
+      "userId": "11"
+    },
+    {
+      "id": "HD202611110",
+      "date": "12/11/2026",
+      "status": "cancelled",
+      "total": 379000,
+      "items": [
+        {
+          "name": "Gấu Len Cặp Đôi",
+          "image": "https://images.unsplash.com/photo-1563089145-599997674d42?w=500&auto=format&fit=crop&q=60",
+          "price": 250000,
+          "quantity": 1
+        },
+        {
+          "name": "Vòng Tay Macrame Đá Thạch Anh Hồng",
+          "image": "https://images.unsplash.com/photo-1611591475754-d87214736f1b?w=500&auto=format&fit=crop&q=60",
+          "price": 129000,
+          "quantity": 1
+        }
+      ],
+      "userId": "12"
+    },
+    {
+      "id": "HD202611111",
+      "date": "13/11/2026",
+      "status": "completed",
+      "total": 390000,
+      "items": [
+        {
+          "name": "Cốc Gốm Hoa Cúc",
+          "image": "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=500&auto=format&fit=crop&q=60",
+          "price": 195000,
+          "quantity": 2
+        }
+      ],
+      "userId": "13"
+    },
+    {
+      "id": "HD202611112",
+      "date": "14/11/2026",
+      "status": "completed",
+      "total": 645000,
+      "items": [
+        {
+          "name": "Cốc Gốm Men Xanh Rêu",
+          "image": "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=500&auto=format&fit=crop&q=60",
+          "price": 215000,
+          "quantity": 3
+        }
+      ],
+      "userId": "14"
+    },
+    {
+      "id": "HD202611113",
+      "date": "15/11/2026",
+      "status": "processing",
+      "total": 390000,
+      "items": [
+        {
+          "name": "Cốc Gốm Men Kem Chấm Nâu",
+          "image": "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=500&auto=format&fit=crop&q=60",
+          "price": 205000,
+          "quantity": 1
+        },
+        {
+          "name": "Vòng Tay Macrame Đôi",
+          "image": "https://images.unsplash.com/photo-1611591475754-d87214736f1b?w=500&auto=format&fit=crop&q=60",
+          "price": 185000,
+          "quantity": 1
+        }
+      ],
+      "userId": "4"
+    },
+    {
+      "id": "HD202611114",
+      "date": "16/11/2026",
+      "status": "pending",
+      "total": 470000,
+      "items": [
+        {
+          "name": "Cốc Gốm Hoa Oải Hương",
+          "image": "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=500&auto=format&fit=crop&q=60",
+          "price": 235000,
+          "quantity": 2
+        }
+      ],
+      "userId": "2"
+    },
+    {
+      "id": "HD202611115",
+      "date": "17/11/2026",
+      "status": "cancelled",
+      "total": 1170000,
+      "items": [
+        {
+          "name": "Cặp Cốc Gốm Vẽ Lá",
+          "image": "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=500&auto=format&fit=crop&q=60",
+          "price": 390000,
+          "quantity": 3
+        }
+      ],
+      "userId": "5"
+    },
+    {
+      "id": "HD202611116",
+      "date": "18/11/2026",
+      "status": "completed",
+      "total": 420000,
+      "items": [
+        {
+          "name": "Cốc Gốm Men Trắng Dập Hoa",
+          "image": "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=500&auto=format&fit=crop&q=60",
+          "price": 245000,
+          "quantity": 1
+        },
+        {
+          "name": "Nến Thơm Vani Quế",
+          "image": "https://images.unsplash.com/photo-1603006905003-be475563bc59?w=500&auto=format&fit=crop&q=60",
+          "price": 175000,
+          "quantity": 1
+        }
+      ],
+      "userId": "2"
+    },
+    {
+      "id": "HD202611117",
+      "date": "19/11/2026",
+      "status": "shipping",
+      "total": 258000,
+      "items": [
+        {
+          "name": "Vòng Tay Macrame Đá Thạch Anh Hồng",
+          "image": "https://images.unsplash.com/photo-1611591475754-d87214736f1b?w=500&auto=format&fit=crop&q=60",
+          "price": 129000,
+          "quantity": 2
+        }
+      ],
+      "userId": "6"
+    },
+    {
+      "id": "HD202611118",
+      "date": "20/11/2026",
+      "status": "processing",
+      "total": 237000,
+      "items": [
+        {
+          "name": "Vòng Tay Macrame Hạt Gỗ",
+          "image": "https://images.unsplash.com/photo-1611591475754-d87214736f1b?w=500&auto=format&fit=crop&q=60",
+          "price": 79000,
+          "quantity": 3
+        }
+      ],
+      "userId": "7"
+    },
+    {
+      "id": "HD202611119",
+      "date": "21/11/2026",
+      "status": "pending",
+      "total": 414000,
+      "items": [
+        {
+          "name": "Vòng Tay Macrame Đá Xanh",
+          "image": "https://images.unsplash.com/photo-1611591475754-d87214736f1b?w=500&auto=format&fit=crop&q=60",
+          "price": 135000,
+          "quantity": 1
+        },
+        {
+          "name": "Bộ Hai Nến Thơm Mini",
+          "image": "https://images.unsplash.com/photo-1603006905003-be475563bc59?w=500&auto=format&fit=crop&q=60",
+          "price": 279000,
+          "quantity": 1
+        }
+      ],
+      "userId": "8"
+    },
+    {
+      "id": "HD202611120",
+      "date": "22/11/2026",
+      "status": "cancelled",
+      "total": 370000,
+      "items": [
+        {
+          "name": "Vòng Tay Macrame Đôi",
+          "image": "https://images.unsplash.com/photo-1611591475754-d87214736f1b?w=500&auto=format&fit=crop&q=60",
+          "price": 185000,
+          "quantity": 2
+        }
+      ],
+      "userId": "9"
+    },
+    {
+      "id": "HD202611121",
+      "date": "23/11/2026",
+      "status": "completed",
+      "total": 447000,
+      "items": [
+        {
+          "name": "Vòng Tay Macrame Đá Mặt Trăng",
+          "image": "https://images.unsplash.com/photo-1611591475754-d87214736f1b?w=500&auto=format&fit=crop&q=60",
+          "price": 149000,
+          "quantity": 3
+        }
+      ],
+      "userId": "10"
+    },
+    {
+      "id": "HD202611122",
+      "date": "24/11/2026",
+      "status": "shipping",
+      "total": 475000,
+      "items": [
+        {
+          "name": "Nến Thơm Sả Chanh",
+          "image": "https://images.unsplash.com/photo-1603006905003-be475563bc59?w=500&auto=format&fit=crop&q=60",
+          "price": 165000,
+          "quantity": 1
+        },
+        {
+          "name": "Túi Tote Len Sọc Nâu",
+          "image": "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=500&auto=format&fit=crop&q=60",
+          "price": 310000,
+          "quantity": 1
+        }
+      ],
+      "userId": "11"
+    },
+    {
+      "id": "HD202611123",
+      "date": "25/11/2026",
+      "status": "processing",
+      "total": 350000,
+      "items": [
+        {
+          "name": "Nến Thơm Vani Quế",
+          "image": "https://images.unsplash.com/photo-1603006905003-be475563bc59?w=500&auto=format&fit=crop&q=60",
+          "price": 175000,
+          "quantity": 2
+        }
+      ],
+      "userId": "12"
+    },
+    {
+      "id": "HD202611124",
+      "date": "26/11/2026",
+      "status": "pending",
+      "total": 567000,
+      "items": [
+        {
+          "name": "Nến Thơm Oải Hương",
+          "image": "https://images.unsplash.com/photo-1603006905003-be475563bc59?w=500&auto=format&fit=crop&q=60",
+          "price": 189000,
+          "quantity": 3
+        }
+      ],
+      "userId": "13"
+    },
+    {
+      "id": "HD202611125",
+      "date": "27/11/2026",
+      "status": "completed",
+      "total": 318000,
+      "items": [
+        {
+          "name": "Nến Thơm Gỗ Tuyết Tùng",
+          "image": "https://images.unsplash.com/photo-1603006905003-be475563bc59?w=500&auto=format&fit=crop&q=60",
+          "price": 219000,
+          "quantity": 1
+        },
+        {
+          "name": "Móc Khóa Gấu Len Màu Kem",
+          "image": "https://images.unsplash.com/photo-1563089145-599997674d42?w=500&auto=format&fit=crop&q=60",
+          "price": 99000,
+          "quantity": 1
+        }
+      ],
+      "userId": "14"
+    },
+    {
+      "id": "HD202611126",
+      "date": "28/11/2026",
+      "status": "completed",
+      "total": 558000,
+      "items": [
+        {
+          "name": "Bộ Hai Nến Thơm Mini",
+          "image": "https://images.unsplash.com/photo-1603006905003-be475563bc59?w=500&auto=format&fit=crop&q=60",
+          "price": 279000,
+          "quantity": 2
+        }
+      ],
+      "userId": "4"
+    },
+    {
+      "id": "HD202611127",
+      "date": "29/11/2026",
+      "status": "shipping",
+      "total": 825000,
+      "items": [
+        {
+          "name": "Túi Xách Len Móc Màu Kem",
+          "image": "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=500&auto=format&fit=crop&q=60",
+          "price": 275000,
+          "quantity": 3
+        }
+      ],
+      "userId": "2"
+    },
+    {
+      "id": "HD202611128",
+      "date": "30/11/2026",
+      "status": "processing",
+      "total": 394000,
+      "items": [
+        {
+          "name": "Túi Đeo Chéo Len Xanh Rêu",
+          "image": "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=500&auto=format&fit=crop&q=60",
+          "price": 245000,
+          "quantity": 1
+        },
+        {
+          "name": "Gấu Len Mini Áo Vàng",
+          "image": "https://images.unsplash.com/photo-1563089145-599997674d42?w=500&auto=format&fit=crop&q=60",
+          "price": 149000,
+          "quantity": 1
+        }
+      ],
+      "userId": "5"
+    },
+    {
+      "id": "HD202612129",
+      "date": "01/12/2026",
+      "status": "pending",
+      "total": 620000,
+      "items": [
+        {
+          "name": "Túi Tote Len Sọc Nâu",
+          "image": "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=500&auto=format&fit=crop&q=60",
+          "price": 310000,
+          "quantity": 2
+        }
+      ],
+      "userId": "2"
+    },
+    {
+      "id": "HD202612130",
+      "date": "02/12/2026",
+      "status": "cancelled",
+      "total": 585000,
+      "items": [
+        {
+          "name": "Khăn Len Gân Màu Be",
+          "image": "https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=500&auto=format&fit=crop&q=60",
+          "price": 195000,
+          "quantity": 3
+        }
+      ],
+      "userId": "6"
+    },
+    {
+      "id": "HD202612131",
+      "date": "03/12/2026",
+      "status": "completed",
+      "total": 455000,
+      "items": [
+        {
+          "name": "Khăn Len Hồng Đất",
+          "image": "https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=500&auto=format&fit=crop&q=60",
+          "price": 240000,
+          "quantity": 1
+        },
+        {
+          "name": "Cốc Gốm Men Xanh Rêu",
+          "image": "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=500&auto=format&fit=crop&q=60",
+          "price": 215000,
+          "quantity": 1
+        }
+      ],
+      "userId": "7"
+    },
+    {
+      "id": "HD202612132",
+      "date": "04/12/2026",
+      "status": "shipping",
+      "total": 198000,
+      "items": [
+        {
+          "name": "Móc Khóa Gấu Len Màu Kem",
+          "image": "https://images.unsplash.com/photo-1563089145-599997674d42?w=500&auto=format&fit=crop&q=60",
+          "price": 99000,
+          "quantity": 2
+        }
+      ],
+      "userId": "8"
+    },
+    {
+      "id": "HD202612133",
+      "date": "05/12/2026",
+      "status": "processing",
+      "total": 327000,
+      "items": [
+        {
+          "name": "Móc Khóa Gấu Len Màu Nâu",
+          "image": "https://images.unsplash.com/photo-1563089145-599997674d42?w=500&auto=format&fit=crop&q=60",
+          "price": 109000,
+          "quantity": 3
+        }
+      ],
+      "userId": "9"
+    },
+    {
+      "id": "HD202612134",
+      "date": "06/12/2026",
+      "status": "pending",
+      "total": 535000,
+      "items": [
+        {
+          "name": "Gấu Len Mini Áo Xanh",
+          "image": "https://images.unsplash.com/photo-1563089145-599997674d42?w=500&auto=format&fit=crop&q=60",
+          "price": 145000,
+          "quantity": 1
+        },
+        {
+          "name": "Cặp Cốc Gốm Vẽ Lá",
+          "image": "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=500&auto=format&fit=crop&q=60",
+          "price": 390000,
+          "quantity": 1
+        }
+      ],
+      "userId": "10"
+    },
+    {
+      "id": "HD202612135",
+      "date": "07/12/2026",
+      "status": "cancelled",
+      "total": 298000,
+      "items": [
+        {
+          "name": "Gấu Len Mini Áo Vàng",
+          "image": "https://images.unsplash.com/photo-1563089145-599997674d42?w=500&auto=format&fit=crop&q=60",
+          "price": 149000,
+          "quantity": 2
+        }
+      ],
+      "userId": "11"
+    },
+    {
+      "id": "HD202612136",
+      "date": "08/12/2026",
+      "status": "completed",
+      "total": 750000,
+      "items": [
+        {
+          "name": "Gấu Len Cặp Đôi",
+          "image": "https://images.unsplash.com/photo-1563089145-599997674d42?w=500&auto=format&fit=crop&q=60",
+          "price": 250000,
+          "quantity": 3
+        }
+      ],
+      "userId": "12"
+    },
+    {
+      "id": "HD202612137",
+      "date": "09/12/2026",
+      "status": "shipping",
+      "total": 274000,
+      "items": [
+        {
+          "name": "Cốc Gốm Hoa Cúc",
+          "image": "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=500&auto=format&fit=crop&q=60",
+          "price": 195000,
+          "quantity": 1
+        },
+        {
+          "name": "Vòng Tay Macrame Hạt Gỗ",
+          "image": "https://images.unsplash.com/photo-1611591475754-d87214736f1b?w=500&auto=format&fit=crop&q=60",
+          "price": 79000,
+          "quantity": 1
+        }
+      ],
+      "userId": "13"
+    },
+    {
+      "id": "HD202612138",
+      "date": "10/12/2026",
+      "status": "completed",
+      "total": 430000,
+      "items": [
+        {
+          "name": "Cốc Gốm Men Xanh Rêu",
+          "image": "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=500&auto=format&fit=crop&q=60",
+          "price": 215000,
+          "quantity": 2
+        }
+      ],
+      "userId": "14"
+    },
+    {
+      "id": "HD202612139",
+      "date": "11/12/2026",
+      "status": "pending",
+      "total": 615000,
+      "items": [
+        {
+          "name": "Cốc Gốm Men Kem Chấm Nâu",
+          "image": "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=500&auto=format&fit=crop&q=60",
+          "price": 205000,
+          "quantity": 3
+        }
+      ],
+      "userId": "4"
+    },
+    {
+      "id": "HD202612140",
+      "date": "12/12/2026",
+      "status": "cancelled",
+      "total": 384000,
+      "items": [
+        {
+          "name": "Cốc Gốm Hoa Oải Hương",
+          "image": "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=500&auto=format&fit=crop&q=60",
+          "price": 235000,
+          "quantity": 1
+        },
+        {
+          "name": "Vòng Tay Macrame Đá Mặt Trăng",
+          "image": "https://images.unsplash.com/photo-1611591475754-d87214736f1b?w=500&auto=format&fit=crop&q=60",
+          "price": 149000,
+          "quantity": 1
         }
       ],
       "userId": "2"
