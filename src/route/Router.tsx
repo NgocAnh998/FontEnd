@@ -38,6 +38,7 @@ import AdminReview from "../pages/admin/review/AdminReview";
 import AdminSupport from "../pages/admin/support/AdminSupport";
 import AdminCategory from "../pages/admin/category/AdminCategory";
 
+import Checkout from "../pages/Checkout/Checkout";
 
 export const router = createBrowserRouter([
     {
@@ -71,6 +72,10 @@ export const router = createBrowserRouter([
             {
                 path: "cart",
                 element: <Cart />
+            },
+            {
+                path: "checkout",
+                element: <RequireAuth><Checkout /></RequireAuth>
             },
             {
                 path: "profile",

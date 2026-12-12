@@ -3,8 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useAppDispatch, useAppSelector } from "../../store/hooks";
 import {
     selectCartItems,
-    selectCartTotal,
-    selectCurrentUser
+    selectCartTotal
 } from "../../store/selectors";
 import {
     clearCart,
@@ -12,7 +11,7 @@ import {
     increaseQuantity,
     removeFromCart
 } from "../../store/slice/CartSlice";
-import { placeOrder } from "../../store/slice/OrdersSlice";
+/*import { placeOrder } from "../../store/slice/OrdersSlice";*/
 import { showToast } from "../../store/slice/ToastSlice";
 import Breadcrumbs from "../common/Breadcrumbs";
 import EmptyState from "../common/EmptyState";
@@ -23,29 +22,15 @@ function Cart() {
 
     const items = useAppSelector(selectCartItems);
     const total = useAppSelector(selectCartTotal);
-    const currentUser = useAppSelector(selectCurrentUser);
+    /*const currentUser = useAppSelector(selectCurrentUser);*/
 
     const handleCheckout = () => {
-        // Kiểm tra đăng nhập
-        if (!currentUser) {
-            dispatch(showToast("Vui lòng đăng nhập để đặt hàng!", "warning"));
-            navigate("/login");
-            return;
-        }
-
-        // Kiểm tra giỏ hàng
         if (items.length === 0) {
             dispatch(showToast("Giỏ hàng đang trống!", "warning"));
             return;
         }
 
-        // Tạo đơn hàng thuộc tài khoản hiện tại
-        dispatch(placeOrder(items, currentUser.id));
-
-        dispatch(showToast("Đặt hàng thành công!"));
-
-        // Chuyển đến trang đơn hàng
-        navigate("/profile/orders");
+        navigate("/checkout");
     };
 
     const handleClear = () => {
