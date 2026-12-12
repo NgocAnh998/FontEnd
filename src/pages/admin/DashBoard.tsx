@@ -443,7 +443,6 @@ function ComboChart({ points }: { points: TrendPoint[] }) {
     const revenueScale = getScale(points.map((point) => point.revenue));
     const orderScale = getScale(points.map((point) => point.completedCount), true);
     const x = (index: number) => plot.left + (index + 0.5) * plotWidth / Math.max(points.length, 1);
-    const yRevenue = (value: number) => plot.bottom - value / revenueScale.max * plotHeight;
     const yOrders = (value: number) => plot.bottom - value / orderScale.max * plotHeight;
     const linePoints = points.map((point, index) => `${x(index)},${yOrders(point.completedCount)}`).join(' ');
     const labelsToShow = tickIndexes(points.length, 10);

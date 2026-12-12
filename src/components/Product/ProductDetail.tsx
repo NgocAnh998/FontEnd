@@ -6,20 +6,17 @@ import ProductReviews from './ProductReviews';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import {
     selectIsFavorite,
-    selectProductById,
-    selectProducts
+    selectProductById
 } from '../../store/selectors';
 import { toggleWishlist } from '../../store/slice/WishlistSlice';
 import Breadcrumbs from '../common/Breadcrumbs';
 import EmptyState from '../common/EmptyState';
-import ProductItem from './ProductItem';
 
 function ProductDetail() {
     const { id } = useParams();
 
     const dispatch = useAppDispatch();
 
-    const products = useAppSelector(selectProducts);
     const product = useAppSelector(selectProductById(id));
     const isFavorite = useAppSelector(selectIsFavorite(id ?? ''));
 
