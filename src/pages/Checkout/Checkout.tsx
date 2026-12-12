@@ -105,11 +105,15 @@ function Checkout() {
             discount
         };
 
-        dispatch(placeOrder(items, currentUser.id, checkoutInfo));
+        const createdOrder = dispatch(
+            placeOrder(items, currentUser.id, checkoutInfo)
+        );
 
-        dispatch(showToast("Đặt hàng thành công!"));
-
-        navigate("/profile/orders");
+        navigate("/checkout/success", {
+            state: {
+                orderId: createdOrder.payload.id
+            }
+        });
     };
 
     if (items.length === 0) {

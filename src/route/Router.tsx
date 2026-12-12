@@ -39,6 +39,7 @@ import AdminSupport from "../pages/admin/support/AdminSupport";
 import AdminCategory from "../pages/admin/category/AdminCategory";
 
 import Checkout from "../pages/Checkout/Checkout";
+import CheckoutSuccess from "../pages/Checkout/CheckoutSuccess";
 
 export const router = createBrowserRouter([
     {
@@ -76,6 +77,10 @@ export const router = createBrowserRouter([
             {
                 path: "checkout",
                 element: <RequireAuth><Checkout /></RequireAuth>
+            },
+            {
+                path: "checkout/success",
+                element: <RequireAuth><CheckoutSuccess /></RequireAuth>
             },
             {
                 path: "profile",
